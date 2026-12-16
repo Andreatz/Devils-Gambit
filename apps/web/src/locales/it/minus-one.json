@@ -19,7 +19,5 @@
     "Show two cards": "Mostra due carte",
     "Keys 1–9 and 0 (for 10) pick cards, Enter shows.": "1–9 e 0 (per il 10) per scegliere, Invio per mostrare."
   },
-  "patterns": [
-    ["A lone (\\d+) takes the pot of (\\d+)", "Un solo $1 vince il piatto di $2"]
-  ]
+  "patterns": [["A lone (\\d+) takes the pot of (\\d+)", "Un solo $1 vince il piatto di $2"]]
 }

@@ -347,7 +347,5 @@
     "glass": "vetro",
     "wool": "lana"
   },
-  "patterns": [
-    ["A first hint of ([0-9.]+%) ends the phase", "Il primo indizio al $1 chiude la fase"]
-  ]
+  "patterns": [["A first hint of ([0-9.]+%) ends the phase", "Il primo indizio al $1 chiude la fase"]]
 }

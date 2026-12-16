@@ -11,7 +11,5 @@
     "How many cubes are there?": "Quanti cubi ci sono?",
     "All five stacks counted right": "Tutte e cinque le pile contate correttamente"
   },
-  "patterns": [
-    ["(\\d+) cubes counted with (\\d+) s to spare", "$1 cubi contati con $2 s di anticipo"]
-  ]
+  "patterns": [["(\\d+) cubes counted with (\\d+) s to spare", "$1 cubi contati con $2 s di anticipo"]]
 }

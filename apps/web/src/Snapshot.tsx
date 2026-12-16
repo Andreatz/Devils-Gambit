@@ -2,7 +2,7 @@
 // real screen with the game's opening view, drawn once the card comes near the viewport.
 
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { PreviewContext } from './games/common';
+import { GameIdContext, PreviewContext } from './games/common';
 import { SCREENS } from './games/registry';
 import { previewView } from './play';
 
@@ -42,9 +42,11 @@ export function Snapshot({ id }: { id: string }) {
       {view != null && Screen && size.scale > 0 && (
         <div className="snap-inner" inert style={{ width: size.inner, transform: `scale(${size.scale})` }}>
           <PreviewContext.Provider value={true}>
-            <Suspense fallback={null}>
-              <Screen view={view} />
-            </Suspense>
+            <GameIdContext.Provider value={id}>
+              <Suspense fallback={null}>
+                <Screen view={view} />
+              </Suspense>
+            </GameIdContext.Provider>
           </PreviewContext.Provider>
         </div>
       )}

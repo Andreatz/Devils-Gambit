@@ -18,7 +18,5 @@
     "Points = 50 × your weakest colour in the store + all its stones.": "Punti = 50 × quantità del colore meno presente nel deposito + tutte le pietre nel deposito.",
     "Keys: 1–{n} sow from a pit, R / G / B pick the first colour.": "1–{n} per la buca, R/G/B per il primo colore."
   },
-  "patterns": [
-    ["(\\d+) stones captured from (\\{[a-z0-9-]+\\})", "$1 pietre catturate a $2"]
-  ]
+  "patterns": [["(\\d+) stones captured from (\\{[a-z0-9-]+\\})", "$1 pietre catturate a $2"]]
 }

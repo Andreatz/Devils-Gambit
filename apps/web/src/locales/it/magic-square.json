@@ -9,7 +9,5 @@
     "Check": "Verifica",
     "Keys: type a number, arrows move, Backspace clears, Enter checks.": "Digita i numeri, muoviti con le frecce, cancella con Backspace e verifica con Invio."
   },
-  "patterns": [
-    ["5×5 square solved, (\\d+:\\d\\d) still on the clock", "Quadrato 5×5 risolto, tempo rimasto $1"]
-  ]
+  "patterns": [["5×5 square solved, (\\d+:\\d\\d) still on the clock", "Quadrato 5×5 risolto, tempo rimasto $1"]]
 }

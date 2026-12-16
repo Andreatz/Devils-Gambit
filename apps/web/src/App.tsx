@@ -452,7 +452,7 @@ function heading(results: PlayerResult[], mine: PlayerResult | undefined): strin
   if (results.every((r) => r.rank === 1 && r.points === results[0]?.points)) return t('Team result');
   if (mine?.rank === 1) return t('You won!');
   if (currentLang() === 'it') return `Posizione finale · ${mine?.rank ?? 0}º posto`;
-  return currentLang() === 'hu' ? `${mine?.rank ?? 0}. lettél` : `You came ${ordinal(mine?.rank ?? 0)}`;
+  return `You came ${ordinal(mine?.rank ?? 0)}`;
 }
 
 function ordinal(n: number): string {

@@ -55,8 +55,5 @@
     "All green but one cell": "Tutto verde tranne una casella",
     "Equation cracked on turn 1": "Equazione risolta al primo turno"
   },
-  "patterns": [
-    ["Equation cracked on turn (\\d+)", "Equazione risolta al turno $1"],
-    ["Unknown symbol (.)", "Simbolo sconosciuto $1"]
-  ]
+  "patterns": [["Equation cracked on turn (\\d+)", "Equazione risolta al turno $1"], ["Unknown symbol (.)", "Simbolo sconosciuto $1"]]
 }

@@ -1,0 +1,52 @@
+// Run against the built site served by wp-server. CI installs Playwright in a temporary directory.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright-core';
+
+const base = 'http://127.0.0.1:8787/';
+const games = await (await fetch(`${base}api/catalogue`)).json();
+assert.equal(games.length, 60);
+const browser = await chromium.launch({ channel: 'chrome' });
+try {
+  const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(8000);
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+  await page.goto(base);
+  await page.waitForSelector('.game-btn');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'it');
+  assert.deepEqual(await page.locator('.lang-btn').allTextContents(), ['IT', 'EN']);
+  await page.locator('.lang-btn').last().click();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  await page.reload();
+  await page.waitForSelector('.game-btn');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  await page.locator('.lang-btn').first().click();
+  assert.equal(await page.locator('.game-btn').count(), 60);
+  for (const { id } of games) {
+    const { name } = JSON.parse(readFileSync(`apps/web/src/locales/it/${id}.json`, 'utf8'));
+    const card = page.locator('.game-btn').filter({ has: page.locator('.game-head').getByText(name, { exact: true }) });
+    await card.dispatchEvent('click');
+    await page.waitForSelector('.tx-title');
+    assert.equal(await page.locator('.tx-title').textContent(), name);
+    assert.equal(await page.locator('.tx-goal strong').first().textContent(), 'Obiettivo');
+    await page.locator('.howto .btn.primary').dispatchEvent('click');
+    await page.waitForSelector('.game-screen .game-title h2');
+    assert.equal(await page.locator('.game-screen .game-title h2').first().textContent(), name);
+    assert.equal(await page.locator('.banner.error').count(), 0);
+    if (id === 'word-block-tower') {
+      assert.match(await page.locator('.wbt-topic strong').innerText(), /animali|frutta|colori|corpo|cucina|meteo/i);
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    console.log(`Verificato ${id} · ${name} · eccedenza orizzontale ${overflow}px`);
+    await page.locator('.game-nav button').first().dispatchEvent('click');
+    await page.waitForSelector('.game-btn');
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}#/rules/hidden-word`);
+  await page.waitForSelector('.rules-record .md h3');
+  assert.equal(await page.locator('.rules-record .md h3').first().textContent(), 'Come si gioca qui');
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+}

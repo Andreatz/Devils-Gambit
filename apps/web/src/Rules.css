@@ -2,7 +2,7 @@
    picker's sidebar list (.side-list, styles.css), so the two look alike and change together. */
 
 /* On a narrow phone the other in-page links give way, but Rules stays; the bar tightens so the
-   brand, Rules and EN / HU fit on one line at 360 px. */
+   brand, Rules and IT / EN fit on one line at 360 px. */
 @media (max-width: 559px) {
   .app .topbar {
     padding: 0 12px;

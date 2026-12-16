@@ -19,7 +19,5 @@
     "Keys: arrows move, R turns, F flips, Enter lays.": "Frecce per spostare, R ruota, F ribalta, Invio posa.",
     "First 3×3 square of grass on the field": "Primo quadrato d’erba 3×3 sul campo"
   },
-  "patterns": [
-    ["A (\\d+)×(\\d+) square of grass: (\\d+) bonus", "Quadrato d’erba $1×$2, bonus $3"]
-  ]
+  "patterns": [["A (\\d+)×(\\d+) square of grass: (\\d+) bonus", "Quadrato d’erba $1×$2, bonus $3"]]
 }

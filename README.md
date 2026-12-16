@@ -1,66 +1,37 @@
-# Wicked Plan
+# Wicked Plan · Edizione italiana
 
-**60 puzzles and party games in your browser**: solo puzzles, and games for several players against
-bots. An unofficial fan project, inspired by the Netflix show _The Devil's Plan_.
+Questa edizione di [Wicked Plan](https://github.com/mazsola739/wicked-plan) di R. Rika raccoglie 60 giochi di logica, memoria, strategia e bluff. È un progetto amatoriale indipendente ispirato a *The Devil’s Plan*. Non è affiliato a Netflix né ai produttori della serie.
 
-**Live:** <https://mazsola739.github.io/wicked-plan/> · **Portfolio:** <https://mazsola739.github.io/mazsola739/>
+La pagina si apre in italiano. Puoi scegliere **IT** o **EN** nella barra in alto. Il browser ricorda la preferenza. La ricerca riconosce i titoli italiani e quelli inglesi.
 
-> Fan project. Not affiliated with, endorsed or sponsored by Netflix or the makers of
-> _The Devil's Plan_. The games follow the genre and mechanics of the show's games and carry their
-> English names as the show uses them; the digital versions, rules texts, art and look are my own.
+- [Guide alle 60 sfide](apps/web/src/locales/it/howto)
+- [Stagione 1](docs/show/it/season-1.md) · [Stagione 2](docs/show/it/season-2.md) · [Stagione 3](docs/show/it/season-3.md)
+- [Schede originali complete in inglese](docs/show)
 
-## Features
+## Avvio in locale
 
-- **60 games** in seven kinds: main games, mini games, team games, prison games, hidden games,
-  exile games and final duels. Bluffing, bidding, memory, logic, numbers, words, hidden roles.
-- **Bots** take the other seats and play sensibly, not at random.
-- **How to play** arrives as a transmission from the Observer, the hooded host who watches you
-  play; the big moments of a game come back as a short **replay**.
-- **Search and filters** by type, category, difficulty, and solo or with bots.
-- **Desktop and phone**: mouse and keyboard shortcuts on a desktop, one-handed touch on a portrait
-  phone. With `prefers-reduced-motion` nothing flashes or moves.
-- No sign-in, no server, no tracking: everything, fonts and art included, ships with the page.
+Installa [Bun](https://bun.sh) e [Rust](https://rustup.rs). Dalla cartella principale esegui
 
-## How it is built
-
-- **The rules** of every game are a Rust module (`crates/rules/src/games/`) behind one `Game`
-  contract: moves, whose turn it is, what each seat may see, the bot, the scores. They are pure and
-  seeded: no clock and no other randomness, time arrives as ticks, so the same seed plays the same
-  game. Hidden cards, roles and secret numbers stay in the rules' state; the page only ever gets
-  the view of your seat.
-- **Tests**: every game ships with its own tests, and 1,000 random bot games where nothing may
-  crash and every game must end. Puzzles get a generator and a solver.
-- **The server** (`crates/server`, Rust with axum) runs every game: it holds the state, runs the
-  clock and the bots, and sends each player only their own view over a WebSocket.
-- **The page** is React 19 + TypeScript (`apps/web`); it shows the views and sends the moves.
-
-## Stack
-
-[Rust](https://www.rust-lang.org) 2024 · [axum](https://github.com/tokio-rs/axum) · WebSocket ·
-React 19 · TypeScript · [Vite](https://vite.dev) · [Biome](https://biomejs.dev) · [Bun](https://bun.sh)
-
-## Run locally
-
-Once: [Bun](https://bun.sh) 1.4 and [Rust](https://rustup.rs), then
-
-```bash
-bun install
+```sh
+bun install --frozen-lockfile
 bun run dev
 ```
 
-| Script              | What it does                                              |
-| ------------------- | --------------------------------------------------------- |
-| `bun run dev`       | the game server and the page together (page on port 5173) |
-| `bun run server`    | the game server alone, serving the built page             |
-| `bun run test`      | the Rust tests: rules, bots and the server                |
-| `bun run typecheck` | TypeScript check of the page                              |
-| `bun run lint`      | Biome lint                                                |
-| `bun run build`     | production build of the page into `apps/web/dist/`        |
+Apri [localhost:5173](http://localhost:5173). Il comando avvia la pagina React e il server Rust. Il server gestisce regole, bot, timer e informazioni segrete tramite WebSocket.
 
-Pushing to `main` runs the checks and deploys to GitHub Pages
-(Settings → Pages → Source: "GitHub Actions").
+Per usare la versione compilata esegui `bun run build` e poi `bun run server`. Apri [localhost:8787](http://localhost:8787).
 
-## Docs
+**GitHub Pages** può mostrare il catalogo, le regole e le schermate iniziali. Per fare mosse e giocare una partita completa serve il server Rust. La pubblicazione statica richiede l’attivazione di Pages con GitHub Actions e l’avvio manuale del flusso di lavoro.
 
-[`docs/`](docs/README.md) holds the plan, the game catalogue, the dev tools and one rules page per
-game: [`docs/games/`](docs/games/).
+## Verifiche
+
+| Comando | Controllo |
+| --- | --- |
+| `bun scripts/check-italian.mjs` | Titoli, guide, schede, segnaposto e messaggi dinamici |
+| `bun run test` | Regole, bot, vocabolario italiano della Torre di parole e server |
+| `bun run typecheck` | Tipi TypeScript |
+| `bunx biome ci .` | Formattazione e analisi statica |
+
+## Crediti
+
+Codice originale di [R. Rika](https://mazsola739.github.io/mazsola739/), importato da [mazsola739/wicked-plan](https://github.com/mazsola739/wicked-plan/tree/e62e585c3cdc9e5a9d3ef69191456c40b687b155) con [licenza MIT](LICENSE). Le guide italiane descrivono le regole dell’adattamento digitale. Le schede del programma riassumono i resoconti originali e possono contenere lacune.

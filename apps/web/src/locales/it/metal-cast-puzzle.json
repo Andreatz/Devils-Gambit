@@ -20,7 +20,5 @@
     "Reset level": "Ripristina livello",
     "Keys: 1–{n} slide that ring, Backspace resets.": "1–{n} per muovere un anello, Backspace per ripristinare."
   },
-  "patterns": [
-    ["(\\d+) rings off in (\\d+) moves, the fewest possible", "$1 anelli sfilati in $2 mosse, il minimo possibile"]
-  ]
+  "patterns": [["(\\d+) rings off in (\\d+) moves, the fewest possible", "$1 anelli sfilati in $2 mosse, il minimo possibile"]]
 }

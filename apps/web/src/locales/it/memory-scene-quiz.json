@@ -147,7 +147,5 @@
     "Which shape was in the bottom row, third from the left?": "Quale forma occupava la terza casella da sinistra nella riga inferiore?",
     "Which shape was in the bottom row, fourth from the left?": "Quale forma occupava la quarta casella da sinistra nella riga inferiore?"
   },
-  "patterns": [
-    ["Question (\\d+) right: a perfect (\\d+)", "Domanda $1 corretta, percorso perfetto di $2"]
-  ]
+  "patterns": [["Question (\\d+) right: a perfect (\\d+)", "Domanda $1 corretta, percorso perfetto di $2"]]
 }

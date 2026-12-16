@@ -28,7 +28,5 @@
     "Answer in secret": "Rispondi in segreto",
     "Five blocks, different whole weights 1–9 g. 150 points per block everyone gets right; all five right: +50 per unused weighing.": "Cinque pesi interi diversi da 1 a 9 g. 150 punti per blocco indovinato da tutti. Tutti esatti, +50 per pesata risparmiata."
   },
-  "patterns": [
-    ["All five weights right, (\\d+) weighings to spare", "Cinque pesi corretti con $1 pesate risparmiate"]
-  ]
+  "patterns": [["All five weights right, (\\d+) weighings to spare", "Cinque pesi corretti con $1 pesate risparmiate"]]
 }
