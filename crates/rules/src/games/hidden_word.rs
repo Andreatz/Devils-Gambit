@@ -429,6 +429,7 @@ pub struct Hint {
 
 #[derive(Clone, Debug)]
 pub struct HwState {
+    italian: bool,
     pub seats: Vec<Seat>,
     pub round: u32,
     /// Questioner order of this round (seat indices).
@@ -455,6 +456,21 @@ pub struct HwState {
     pub moments: Moments,
 }
 
+// Stable keys and scores, with hint restrictions based on the spelling players see.
+fn spelling(index: usize, italian: bool) -> &'static str {
+    let lex = lexicon();
+    if !italian {
+        return lex.words[index];
+    }
+    static IT: OnceLock<Vec<String>> = OnceLock::new();
+    let words = IT.get_or_init(|| {
+        let translations: std::collections::HashMap<String, String> =
+            serde_json::from_str(include_str!("hidden_word_it.json")).expect("Italian nouns");
+        lex.words.iter().map(|word| translations[*word].clone()).collect()
+    });
+    &words[index]
+}
+
 impl HwState {
     fn seat(&self, player: &str) -> Option<usize> {
         self.seats.iter().position(|s| s.id == player)
@@ -470,9 +486,8 @@ impl HwState {
 
     /// Whether `hint` may be offered now for the hidden word.
     pub fn legal_hint(&self, hint: usize) -> Result<(), &'static str> {
-        let lex = lexicon();
         let word = self.word.ok_or("No hidden word yet")?;
-        if hint == word || overlaps(lex.words[hint], lex.words[word]) {
+        if hint == word || overlaps(spelling(hint, self.italian), spelling(word, self.italian)) {
             return Err("That hint is or contains the hidden word");
         }
         if self.hints.iter().any(|h| h.word == hint) {
@@ -651,9 +666,9 @@ pub struct HwView {
 }
 
 /// How many nouns could serve as a mid-range hint (40–90%) for `word`.
-fn richness(word: usize) -> usize {
+fn richness(word: usize, italian: bool) -> usize {
     let lex = lexicon();
-    (0..lex.words.len()).filter(|&b| !overlaps(lex.words[b], lex.words[word]) && (400..900).contains(&lex.sim(word, b))).count()
+    (0..lex.words.len()).filter(|&b| !overlaps(spelling(b, italian), spelling(word, italian)) && (400..900).contains(&lex.sim(word, b))).count()
 }
 
 /// A bot's hint: rising in steps through a phase from about 40% to about 80% (88% from phase 2),
@@ -730,9 +745,11 @@ fn bot_candidates(s: &HwState, i: usize) -> Vec<(usize, f64)> {
     out
 }
 
-pub struct Rules;
+pub struct HiddenWord<const IT: bool>;
+pub type Rules = HiddenWord<false>;
+pub type ItalianRules = HiddenWord<true>;
 
-impl Game for Rules {
+impl<const IT: bool> Game for HiddenWord<IT> {
     type State = HwState;
     type Move = HwMove;
     type View = HwView;
@@ -774,6 +791,7 @@ impl Game for Rules {
         let mut order: Vec<usize> = (0..players.len()).collect();
         rng.shuffle(&mut order);
         let mut s = HwState {
+            italian: IT,
             seats,
             round: 1,
             order,
@@ -992,7 +1010,7 @@ impl Game for Rules {
             Phase::Pick => {
                 let me = &s.seats[i];
                 let free: Vec<usize> = me.hand.iter().copied().filter(|w| !me.used.contains(w)).collect();
-                let pick = free.iter().copied().max_by_key(|&w| richness(w) * 100 + rng.index(100)).unwrap_or(me.hand[0]);
+                let pick = free.iter().copied().max_by_key(|&w| richness(w, s.italian) * 100 + rng.index(100)).unwrap_or(me.hand[0]);
                 HwMove::Pick { word: word(pick) }
             }
             Phase::Hint if s.word.is_some() => HwMove::Hint { word: word(bot_hint(s, &mut rng)) },
@@ -1079,7 +1097,7 @@ mod tests {
         let close = (0..n).filter(|&a| (0..n).any(|b| b != a && lex.sim(a, b) >= CLOSE)).count();
         assert!(close >= 60, "near-synonym clusters reach 95%: {close} nouns have one");
         // Every noun has mid-range hints for a questioner to climb with.
-        assert!((0..n).all(|w| richness(w) >= 5), "every noun has hints between 40% and 90%");
+        assert!((0..n).all(|w| richness(w, false) >= 5), "every noun has hints between 40% and 90%");
     }
 
     #[test]
@@ -1092,6 +1110,17 @@ mod tests {
         assert!(lex.sim(ix("tree"), ix("piano")) < 200);
         assert_eq!(percent(965), "96.5%");
         assert_eq!(percent(1000), "100.0%");
+    }
+
+    #[test]
+    fn italian_hint_spelling() {
+        let mut s = pick_tree();
+        s.italian = true;
+        assert!(s.legal_hint(ix("pine tree")).is_ok()); // pino / albero
+        s.word = Some(ix("card"));
+        assert!(s.legal_hint(ix("paper")).is_err()); // carta da gioco / carta
+        let labels: std::collections::HashSet<_> = (0..lexicon().words.len()).map(|i| spelling(i, true)).collect();
+        assert_eq!(labels.len(), lexicon().words.len());
     }
 
     #[test]

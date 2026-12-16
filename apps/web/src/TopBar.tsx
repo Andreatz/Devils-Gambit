@@ -33,8 +33,8 @@ function DevDoor() {
     <button
       type="button"
       className="dev-door"
-      title="Pandemonium (developer pages)"
-      aria-label="Pandemonium, the developer pages"
+      title={t('Pandemonium (developer pages)')}
+      aria-label={t('Pandemonium, the developer pages')}
       onClick={open}
     >
       ∞

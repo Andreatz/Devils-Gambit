@@ -242,7 +242,7 @@ export default function ThievesAndCops({ view }: ScreenProps) {
             {v.agents.map((a) => (
               <li key={a.id} className={a.index === v.me ? 'me' : ''}>
                 <span>
-                  <span className={`tc-badge ${a.role}`}>{a.role === 'thief' ? 'T' : a.role === 'corrupt' ? 'C' : 'P'}</span> {nameOf(a.id)}
+                  <span className={`tc-badge ${a.role}`}>{t(a.role).charAt(0).toUpperCase()}</span> {nameOf(a.id)}
                   {a.caught ? ` · ${t('caught')}` : ''}
                 </span>
                 <small className="muted">

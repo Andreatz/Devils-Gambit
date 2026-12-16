@@ -1,7 +1,7 @@
 // Hidden Word: hint at your secret noun, guess the others'. Rules page: docs/games/hidden-word.md
 
 import { useState } from 'react';
-import { t, useLang } from '../i18n';
+import { currentLang, t, useLang } from '../i18n';
 import { Search } from '../Search';
 import { GameTop, KeyHint, move, nameOf, Play, type ScreenProps, TimerBar, useKeys } from './common';
 import './HiddenWord.css';
@@ -55,7 +55,7 @@ interface HwView {
 /** A hint at or above this (tenths of a percent) ends the hint phase. */
 const CLOSE = 950;
 
-const pct = (score: number) => `${(score / 10).toFixed(1)}%`;
+const pct = (score: number) => `${(score / 10).toFixed(1).replace('.', currentLang() === 'it' ? ',' : '.')}%`;
 /** Lower case without accents, so "fenyo" finds "fenyőfa". */
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -107,7 +107,8 @@ export default function HiddenWord({ view }: ScreenProps) {
   const given = new Set(v.hints.map((h) => h.word));
   const hinting = v.phase === 'hint' && v.youAsk;
   const guessing = v.phase === 'guess' && !v.youAsk && !v.done;
-  const illegalHint = (w: string) => given.has(w) || (v.word !== null && (w.includes(v.word) || v.word.includes(w)));
+  const secret = v.word === null ? null : t(v.word);
+  const illegalHint = (w: string) => given.has(w) || (secret !== null && (t(w).includes(secret) || secret.includes(t(w))));
   const send = (type: 'hint' | 'guess' | 'extra') => {
     if (!chosen || (type === 'hint' && illegalHint(chosen))) return;
     move({ type, word: chosen });

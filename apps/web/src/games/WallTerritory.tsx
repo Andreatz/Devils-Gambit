@@ -96,7 +96,7 @@ export default function WallTerritory({ view: raw }: ScreenProps) {
         />
       }
       stage={
-        <svg className="drawing wall-territory-board" viewBox={`-0.1 -0.1 ${n + 0.2} ${n + 0.2}`} role="img" aria-label="Wall board">
+        <svg className="drawing wall-territory-board" viewBox={`-0.1 -0.1 ${n + 0.2} ${n + 0.2}`} role="img" aria-label={t('Wall board')}>
           {view.owner
             .map((_, i) => i)
             .map((c) => {

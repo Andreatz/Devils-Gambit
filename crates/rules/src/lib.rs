@@ -124,6 +124,8 @@ pub fn new_table_localized(game_id: &str, seed: u64, language: &str) -> Result<B
     players.extend(bots.iter().cloned());
     let inner = if game_id == "word-block-tower" && language == "it" {
         session::<games::word_block_tower::ItalianTower>(&players, seed)?
+    } else if game_id == "hidden-word" && language == "it" {
+        session::<games::hidden_word::ItalianRules>(&players, seed)?
     } else {
         new_session(game_id, &players, seed)?
     };

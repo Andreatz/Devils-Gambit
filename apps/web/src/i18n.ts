@@ -1,5 +1,6 @@
 // The English source keys stay stable across locales and server messages.
 import { useSyncExternalStore } from 'react';
+import nouns from '../../../crates/rules/src/games/hidden_word_it.json';
 
 export type Lang = 'en' | 'it';
 
@@ -26,7 +27,9 @@ const GAMES: Record<string, Locale> = {};
 const TABLES: Record<string, Table> = {};
 for (const [path, locale] of Object.entries(FILES)) {
   const id = path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'));
-  TABLES[id] = table(locale);
+  const entries = table(locale);
+  if (id === 'hidden-word') Object.assign(entries.strings, nouns);
+  TABLES[id] = entries;
   if (id !== 'common') GAMES[id] = locale;
 }
 const ORDER = Object.keys(TABLES).filter((id) => id !== 'common');

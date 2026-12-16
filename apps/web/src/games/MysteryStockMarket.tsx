@@ -1,7 +1,7 @@
 // Mystery Stock Market: trade seven stocks with secret price rules. Rules: docs/games/mystery-stock-market.md
 
 import { useState } from 'react';
-import { t } from '../i18n';
+import { currentLang, t } from '../i18n';
 import { GameTop, KeyHint, move, nameOf, Play, type ScreenProps, useKeys } from './common';
 import './MysteryStockMarket.css';
 
@@ -31,7 +31,7 @@ interface MarketView {
   score: number;
 }
 
-const money = (n: number) => n.toLocaleString('en-US');
+const money = (n: number) => n.toLocaleString(currentLang() === 'it' ? 'it-IT' : 'en-US');
 
 function Spark({ values }: { values: number[] }) {
   const w = 100;

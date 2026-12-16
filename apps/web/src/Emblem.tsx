@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import face from './assets/face.webp';
 import hoodArt from './assets/hood.webp';
 import logo from './assets/logo.webp';
+import { t } from './i18n';
 import './Emblem.css';
 
 const ALT = 'The Observer, a hooded figure with a glowing face';
@@ -52,8 +53,8 @@ export function Emblem({
 
   const src = hoodArt;
   const art = 'emblem';
-  if (!watching) return <img className={`${art} ${className}`} src={src} alt={decorative ? '' : ALT} />;
-  const label = decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': ALT };
+  if (!watching) return <img className={`${art} ${className}`} src={src} alt={decorative ? '' : t(ALT)} />;
+  const label = decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': t(ALT) };
   return (
     <span className={`emblem-watch ${className}${glitch ? ' glitch' : ''}`} {...label}>
       <img className={art} src={src} alt="" />

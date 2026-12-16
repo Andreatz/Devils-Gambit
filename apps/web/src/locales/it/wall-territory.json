@@ -14,7 +14,8 @@
     "Left": "Sinistra",
     "Right": "Destra",
     "Bottom": "Basso",
-    "Arrow keys build the wall on that side; Esc cancels.": "Frecce per costruire sul lato scelto, Esc annulla."
+    "Arrow keys build the wall on that side; Esc cancels.": "Frecce per costruire sul lato scelto, Esc annulla.",
+    "Wall board": "Tavoliere dei muri"
   },
   "patterns": [
     ["Wall seals off (\\d+) squares", "Muro che racchiude $1 caselle"],
