@@ -1,6 +1,6 @@
-# Wicked Plan · Edizione italiana
+# Devil's Gambit · Edizione italiana
 
-Questa edizione di [Wicked Plan](https://github.com/mazsola739/wicked-plan) di R. Rika raccoglie 60 giochi di logica, memoria, strategia e bluff. È un progetto amatoriale indipendente ispirato a *The Devil’s Plan*. Non è affiliato a Netflix né ai produttori della serie.
+Questa edizione del [gioco originale](https://github.com/mazsola739/wicked-plan) di R. Rika raccoglie 60 giochi di logica, memoria, strategia e bluff. È un progetto amatoriale indipendente ispirato a *The Devil’s Plan*. Non è affiliato a Netflix né ai produttori della serie.
 
 La pagina si apre in italiano. Puoi scegliere **IT** o **EN** nella barra in alto. Il browser ricorda la preferenza. La ricerca riconosce i titoli italiani e quelli inglesi.
 

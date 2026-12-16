@@ -1,4 +1,4 @@
-//! Wicked Plan game rules: one module per game, pure and seeded.
+//! Devil's Gambit game rules: one module per game, pure and seeded.
 //! See docs/games.md for the catalogue and docs/games/<id>.md for each rules page.
 //!
 //! Every module in `games` exports `pub struct Rules` (or a `pub type Rules`)

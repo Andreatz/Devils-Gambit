@@ -88,7 +88,7 @@ function Picker({ games }: { games: GameInfo[] }) {
         <div className="hero-text">
           <p className="wip">{t('Under construction')}</p>
           <p className="label tagline">{t('A digital arena of strategy')}</p>
-          <h1 className="title">Wicked Plan</h1>
+          <h1 className="title">Devil's Gambit</h1>
           <p className="lead">
             {t('Puzzles, bluffs and duels. Think ahead, trust carefully: in the games for several players you face bots.')}
           </p>
@@ -270,7 +270,7 @@ function Picker({ games }: { games: GameInfo[] }) {
       <Divider />
       <footer className="footer muted small">
         <Grin className="footer-grin" />
-        <span>{t('Wicked Plan · an unofficial fan project · all games run in your browser')}</span>
+        <span>{t("Devil's Gambit · an unofficial fan project · all games run in your browser")}</span>
         <nav className="footer-links" aria-label={t('About the maker')}>
           <a href="https://mazsola739.github.io/mazsola739/" target="_blank" rel="noreferrer">
             {t('Portfolio')}

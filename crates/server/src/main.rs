@@ -108,7 +108,7 @@ async fn main() {
             std::process::exit(1);
         }
     };
-    println!("Wicked Plan server on http://localhost:{port}");
+    println!("Devil's Gambit server on http://localhost:{port}");
     if let Err(e) = axum::serve(listener, app(&dist)).await {
         eprintln!("Server stopped: {e}");
         std::process::exit(1);

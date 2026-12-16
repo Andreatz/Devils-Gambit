@@ -1,7 +1,14 @@
 // Test both wp-server and the static Pages bundle. CI installs Playwright in a temporary directory.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
+
+// Include lazy-loaded games and rule pages, even those the smoke test doesn't visit.
+const dist = 'apps/web/dist';
+for (const file of readdirSync(dist, { recursive: true })) {
+  if (!/\.(html|js|json|css)$/.test(file)) continue;
+  assert.ok(!/wicked\s+plan/i.test(readFileSync(`${dist}/${file}`, 'utf8')), `Old game title in ${file}`);
+}
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:8787/';
 const source = process.env.BASE_URL ? 'offline.json' : 'api/catalogue';
@@ -20,12 +27,22 @@ try {
       if (res.status() >= 400) errors.push(`${res.status()} ${res.url()}`);
     });
   }
+  const checkTitle = async (label) => {
+    const name = "Devil's Gambit";
+    assert.equal(await page.title(), name);
+    assert.equal(await page.locator('.brand span').textContent(), name);
+    assert.equal(await page.locator('.brand').getAttribute('aria-label'), `${name}, ${label}`);
+    assert.equal(await page.locator('h1.title').textContent(), name);
+    assert.ok((await page.locator('.footer').textContent()).includes(name));
+  };
   await page.goto(base);
   await page.waitForSelector('.game-btn');
   assert.equal(await page.locator('html').getAttribute('lang'), 'it');
+  await checkTitle('inizio pagina');
   assert.deepEqual(await page.locator('.lang-btn').allTextContents(), ['IT', 'EN']);
   await page.locator('.lang-btn').last().click();
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  await checkTitle('top of the page');
   await page.reload();
   await page.waitForSelector('.game-btn');
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');

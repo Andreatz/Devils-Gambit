@@ -46,9 +46,9 @@ export function TopBar({ rules = false }: { rules?: boolean }) {
   // From the Rules view the in-page links bring the picker back first (the picker scrolls to its part).
   return (
     <nav className="topbar">
-      <a className="brand" href="#top" aria-label={t('Wicked Plan, top of the page')}>
+      <a className="brand" href="#top" aria-label={t("Devil's Gambit, top of the page")}>
         <Grin className="brand-grin" />
-        <span>Wicked Plan</span>
+        <span>Devil's Gambit</span>
       </a>
       <span className="topnav">
         <a href="#how">{t('How it works')}</a>

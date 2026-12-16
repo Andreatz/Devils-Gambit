@@ -1,4 +1,4 @@
-// The Observer: Wicked Plan's emblem (docs/design.md, Visual identity). The art is the owner's own:
+// The Observer: the emblem of Devil's Gambit (docs/design.md, Visual identity). The art is the owner's own:
 // assets/hood.webp (the hooded Observer from the poster) and assets/face.webp (its LED eyes and
 // grin alone). The grin alone is also the small brand mark (Grin).
 
