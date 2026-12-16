@@ -1,11 +1,11 @@
-// The top bar of the picker and the Rules view: the brand, the in-page links, Rules, and EN / HU.
+// The top bar of the picker and the Rules view: the brand, the in-page links, Rules, and IT / EN.
 
 import { Grin } from './Emblem';
 import { type Lang, setLang, t, useLang } from './i18n';
 import { rulesHref } from './route';
 import './Rules.css';
 
-/** EN / HU in the top bar. */
+/** IT / EN in the top bar. */
 function LangSwitch() {
   const lang = useLang();
   const pick = (l: Lang) => (
@@ -16,8 +16,8 @@ function LangSwitch() {
   return (
     <fieldset className="lang-switch">
       <legend className="sr-only">{t('Language')}</legend>
+      {pick('it')}
       {pick('en')}
-      {pick('hu')}
     </fieldset>
   );
 }

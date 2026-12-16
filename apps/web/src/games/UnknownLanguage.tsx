@@ -1,8 +1,30 @@
 // Unknown Language: crack a picture script from examples. Rules page: docs/games/unknown-language.md
 
-import { t } from '../i18n';
+import { currentLang, t } from '../i18n';
 import { GameTop, KeyHint, move, Play, RoundDots, type ScreenProps, useKeys } from './common';
 import './UnknownLanguage.css';
+
+// Translate generated sentences without changing the order of the four answer slots.
+const feminine = new Set(['guard', 'key', 'water', 'hand', 'stone', 'lamp', 'shadow', 'door', 'rope']);
+
+function phrase(source: string): string {
+  const parts = source.split(' ');
+  const noun = parts.pop() ?? '';
+  const article = t(noun);
+  const modifier = parts[0];
+  if (!modifier) return article;
+  const word = t(modifier);
+  if (/^(il |la |l’)/.test(word)) return `${article} (${word})`;
+  return `${article} ${feminine.has(noun) ? word.replace(/o$/, 'a') : word}`;
+}
+
+function inscription(source: string): string {
+  if (currentLang() === 'en') return source;
+  const match = /^The (.+) (\w+) the (.+)\.$/.exec(source);
+  if (!match) return t(source);
+  const subject = phrase(match[1] ?? '');
+  return `${subject.charAt(0).toUpperCase()}${subject.slice(1)} ${t(match[2] ?? '')} ${phrase(match[3] ?? '')}.`;
+}
 
 interface ScriptWord {
   strokes: [number, number, number, number][];
@@ -63,7 +85,7 @@ function prompt(q: Question): React.ReactNode {
         </div>
       </>
     );
-  if (q.kind === 'write') return <p className="ask">{t('How is this written? “{text}”', { text: q.english })}</p>;
+  if (q.kind === 'write') return <p className="ask">{t('How is this written? “{text}”', { text: inscription(q.english) })}</p>;
   return (
     <>
       <p className="ask">{t('What does this word mean?')}</p>
@@ -76,7 +98,7 @@ function prompt(q: Question): React.ReactNode {
 
 function OptionBody({ q, i }: { q: Question; i: number }) {
   if (q.kind === 'write') return <Script words={q.options[i] ?? []} />;
-  return <span>{q.options[i]}</span>;
+  return <span>{inscription(q.options[i] ?? '')}</span>;
 }
 
 export default function UnknownLanguage({ view: raw }: ScreenProps) {
@@ -108,7 +130,7 @@ export default function UnknownLanguage({ view: raw }: ScreenProps) {
             {view.examples.map((e) => (
               <li key={e.english}>
                 <Script words={e.script} />
-                <span className="ul-english">{e.english}</span>
+                <span className="ul-english">{inscription(e.english)}</span>
               </li>
             ))}
           </ul>

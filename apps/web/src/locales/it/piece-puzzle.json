@@ -1,0 +1,19 @@
+{
+  "name": "Puzzle a incastro",
+  "short": "Riempi la sagoma con tutti i pezzi prima dei bot.",
+  "strings": {
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Target shape": "Sagoma da riempire",
+    "Piece {n}": "Pezzo {n}",
+    "Tap the shape where the dotted cell should go.": "Tocca la destinazione della casella puntinata.",
+    "Pick a piece, turn or flip it, then tap the shape. Tap a placed piece to pick it up.": "Scegli un pezzo, ruotalo o ribaltalo e tocca la sagoma. Toccalo di nuovo per riprenderlo.",
+    "⟳ Turn": "⟳ Ruota",
+    "⇋ Flip": "⇋ Ribalta",
+    "Give up this round": "Abbandona il round",
+    "Keys: 1–{n} pick a piece, R turns, F flips, Esc drops it.": "1–{n} per scegliere, R ruota, F ribalta, Esc deseleziona."
+  },
+  "patterns": [
+    ["Beat (\\{[a-z0-9-]+\\}) to the finish by ([\\d.]+) s", "Traguardo raggiunto $2 s prima di $1"],
+    ["First to finish in all three rounds", "Primo in tutti e tre i round"]
+  ]
+}

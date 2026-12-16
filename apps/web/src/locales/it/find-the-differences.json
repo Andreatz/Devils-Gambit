@@ -1,0 +1,20 @@
+{
+  "name": "Trova le differenze",
+  "short": "Trova tutte le differenze fra le immagini prima dei bot.",
+  "strings": {
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Left picture": "Immagine sinistra",
+    "Right picture": "Immagine destra",
+    "found": "trovate",
+    "missed {n}×": "errori {n}×",
+    "Next pictures": "Prossime immagini",
+    "Finish": "Termina",
+    "{n} of {total}": "{n} di {total}",
+    "Tap a difference in either picture: +30 each, −10 for a tap on nothing. Finding all first: +100.": "Tocca le differenze in una delle immagini. +30 per scoperta, −10 per errore, +100 se finisci per primo.",
+    "Keys: Enter or N goes on after the reveal.": "Invio o N per proseguire dopo la soluzione."
+  },
+  "patterns": [
+    ["All (\\d+) found without a miss", "Tutte e $1 trovate senza errori"],
+    ["All (\\d+) found with (\\d+) s left", "Tutte e $1 trovate con $2 s rimasti"]
+  ]
+}

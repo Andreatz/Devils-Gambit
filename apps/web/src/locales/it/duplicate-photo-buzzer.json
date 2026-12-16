@@ -1,0 +1,25 @@
+{
+  "name": "Fotomontaggio",
+  "short": "Premi il pulsante prima degli altri quando rivedi un’immagine.",
+  "strings": {
+    "Picture": "Immagine",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Picture {first} came back as picture {second}.": "L’immagine {first} è ricomparsa al numero {second}.",
+    "Picture {n}": "Immagine {n}",
+    "You buzzed first!": "Hai suonato per primo!",
+    "{name} buzzed first.": "{name} ha suonato per primo.",
+    "Nobody caught the repeat.": "Nessuno ha riconosciuto il doppione.",
+    "Next round": "Round successivo",
+    "Finish": "Termina",
+    "Out this round": "Fuori per questo round",
+    "BUZZ": "SUONA",
+    "buzzed first": "ha suonato per primo",
+    "wrong buzz": "falso allarme",
+    "Buzz while the repeat or the picture after it is up: 100 + up to 60 for speed. A wrong buzz: −30.": "Suona durante il doppione o l’immagine successiva per 100 punti e fino a 60 di velocità. Errore −30.",
+    "Keys: Space or B buzzes, Enter goes on.": "Spazio o B per suonare, Invio per continuare."
+  },
+  "patterns": [
+    ["Repeat buzzed in (\\d+)\\.(\\d) s", "Doppione riconosciuto in $1,$2 s"],
+    ["Lead taken in the last round", "Sorpasso all’ultimo round"]
+  ]
+}

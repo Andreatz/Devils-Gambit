@@ -1,0 +1,19 @@
+{
+  "name": "Simmetrie",
+  "short": "Completa la figura a specchio prima degli avversari.",
+  "strings": {
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Cell {n}": "Casella {n}",
+    "the vertical axis": "l’asse verticale",
+    "the diagonal axis": "l’asse diagonale",
+    "both axes": "entrambi gli assi",
+    "Make the figure symmetric about {axis}. The cells with a dot are given; add only what the mirror needs.": "Rendi la figura simmetrica rispetto a {axis}. Le caselle puntinate sono fisse. Aggiungi solo quelle mancanti.",
+    "Colour {n}": "Colore {n}",
+    "Give up this round": "Abbandona il round",
+    "Keys: 1–{n} pick a colour, 0 the eraser. Tap a cell to paint it.": "1–{n} scegli un colore, 0 gomma. Tocca una casella per colorarla."
+  },
+  "patterns": [
+    ["Photo finish: (\\{[a-z0-9-]+\\}) beaten by ([\\d.]+) s", "Fotofinish, vittoria su $1 per $2 s"],
+    ["Clean sweep: first in all three rounds", "Primo in tutti e tre i round"]
+  ]
+}

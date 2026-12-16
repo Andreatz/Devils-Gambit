@@ -1,0 +1,360 @@
+{
+  "name": "Il gioco del virus",
+  "short": "Trova i terroristi e mettili in quarantena oppure, se sei tra loro, contagia almeno metà degli altri giocatori.",
+  "strings": {
+    "terrorist": "terrorista",
+    "officer": "agente",
+    "journalist": "giornalista",
+    "researcher": "ricercatore",
+    "citizen": "cittadino",
+    "Terrorist: whoever you meet, or who meets you, is infected.": "Terrorista · Contagi chi incontri e chi incontra te.",
+    "Officer: you learn whether the person you meet is a terrorist.": "Agente · Scopri se la persona che incontri è terrorista.",
+    "Journalist: you learn whom the person you meet met, and if they got infected.": "Giornalista · Scopri chi ha incontrato la persona scelta e se c’è stato contagio.",
+    "Researcher: the person you meet is vaccinated (cured and immune).": "Ricercatore · Chi incontri riceve il vaccino, guarisce e diventa immune.",
+    "Citizen: find the terrorists and stay healthy.": "Cittadino · Trova i terroristi ed evita il contagio.",
+    "Stay healthy to the end.": "Evita il contagio fino alla fine.",
+    "Meet the same player in two rounds.": "Incontra lo stesso giocatore in due round.",
+    "Vote for a terrorist who goes into quarantine.": "Vota per un terrorista che finisce in quarantena.",
+    "Never be accused.": "Non ricevere mai accuse.",
+    "The officer is infected at the end.": "L’agente deve risultare contagiato alla fine.",
+    "Never be quarantined.": "Evita sempre la quarantena.",
+    "Infect": "Contagia",
+    "Check": "Verifica",
+    "Watch": "Osserva",
+    "Vaccinate": "Vaccina",
+    "Meet": "Incontra",
+    "Contact": "Contatto",
+    "Report": "Segnalazione",
+    "Vote": "Voto",
+    "Carrier": "Portatore",
+    "Immune": "Immune",
+    "Infected": "Contagiato",
+    "Healthy": "Sano",
+    "Accuse": "Accusa",
+    "Quarantine": "Quarantena",
+    "Roles revealed": "Ruoli svelati",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Mission: {mission}": "Missione · {mission}",
+    "not a terrorist": "non terrorista",
+    "quarantine": "quarantena",
+    "infected": "contagiato",
+    "The terrorists win.": "Vincono i terroristi.",
+    "The city wins.": "Vince la città.",
+    "Your score: {n}": "Punteggio · {n}",
+    "See results": "Vedi risultati",
+    "Choose whom to meet ({action}).": "Scegli chi incontrare ({action}).",
+    "Accuse someone in public, or stay quiet.": "Accusa qualcuno in pubblico o taci.",
+    "Vote someone into quarantine, or nobody.": "Vota chi mandare in quarantena o scegli Nessuno.",
+    "Stay quiet": "Taci",
+    "Nobody": "Nessuno",
+    "Keys: a player's number picks them, Enter confirms.": "Scegli con il numero del giocatore e conferma con Invio.",
+    "You are in quarantine.": "Sei in quarantena.",
+    "New infections per round: {list}": "Nuovi contagi per round · {list}",
+    "Reports": "Segnalazioni",
+    "R{n}: {by} accuses {target}": "R{n} · {by} accusa {target}",
+    "Round 1: choose whom to meet.": "Round 1 · Scegli chi incontrare.",
+    "Nobody accuses anyone.": "Nessuna accusa.",
+    "Nobody goes into quarantine.": "Nessuno va in quarantena.",
+    "The game is over: the terrorists win.": "Fine partita. Vincono i terroristi.",
+    "The game is over: the city wins.": "Fine partita. Vince la città."
+  },
+  "patterns": [
+    ["Reports: (#\\d+) accuses (#\\d+)\\.", "Accuse · $1 → $2."],
+    ["Reports: (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+)\\.", "Accuse · $1 → $2, $3 → $4."],
+    ["Reports: (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+)\\.", "Accuse · $1 → $2, $3 → $4, $5 → $6."],
+    [
+      "Reports: (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+)\\.",
+      "Accuse · $1 → $2, $3 → $4, $5 → $6, $7 → $8."
+    ],
+    [
+      "Reports: (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+)\\.",
+      "Accuse · $1 → $2, $3 → $4, $5 → $6, $7 → $8, $9 → $10."
+    ],
+    [
+      "Reports: (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+)\\.",
+      "Accuse · $1 → $2, $3 → $4, $5 → $6, $7 → $8, $9 → $10, $11 → $12."
+    ],
+    [
+      "Reports: (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+)\\.",
+      "Accuse · $1 → $2, $3 → $4, $5 → $6, $7 → $8, $9 → $10, $11 → $12, $13 → $14."
+    ],
+    [
+      "Reports: (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+)\\.",
+      "Accuse · $1 → $2, $3 → $4, $5 → $6, $7 → $8, $9 → $10, $11 → $12, $13 → $14, $15 → $16."
+    ],
+    [
+      "Reports: (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+)\\.",
+      "Accuse · $1 → $2, $3 → $4, $5 → $6, $7 → $8, $9 → $10, $11 → $12, $13 → $14, $15 → $16, $17 → $18."
+    ],
+    [
+      "Reports: (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+); (#\\d+) accuses (#\\d+)\\.",
+      "Accuse · $1 → $2, $3 → $4, $5 → $6, $7 → $8, $9 → $10, $11 → $12, $13 → $14, $15 → $16, $17 → $18, $19 → $20."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→$4, $5→$6, $7→$8, $9→$10, $11→$12."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→$3, $4→$5, $6→$7, $8→$9, $10→$11."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→nessuno, $4→$5, $6→$7, $8→$9, $10→$11."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→$4, $5→$6, $7→$8, $9→$10."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→$4, $5→nessuno, $6→$7, $8→$9, $10→$11."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→$3, $4→nessuno, $5→$6, $7→$8, $9→$10."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→nessuno, $4→nessuno, $5→$6, $7→$8, $9→$10."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→nessuno, $4→$5, $6→$7, $8→$9."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→$4, $5→$6, $7→nessuno, $8→$9, $10→$11."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→$3, $4→$5, $6→nessuno, $7→$8, $9→$10."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→nessuno, $4→$5, $6→nessuno, $7→$8, $9→$10."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→$4, $5→nessuno, $6→$7, $8→$9."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→$4, $5→nessuno, $6→nessuno, $7→$8, $9→$10."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→$3, $4→nessuno, $5→nessuno, $6→$7, $8→$9."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→nessuno, $4→nessuno, $5→nessuno, $6→$7, $8→$9."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→nessuno, $4→nessuno, $5→$6, $7→$8."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→$4, $5→$6, $7→$8, $9→nessuno, $10→$11."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→$3, $4→$5, $6→$7, $8→nessuno, $9→$10."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→nessuno, $4→$5, $6→$7, $8→nessuno, $9→$10."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→$4, $5→$6, $7→nessuno, $8→$9."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→$4, $5→nessuno, $6→$7, $8→nessuno, $9→$10."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→$3, $4→nessuno, $5→$6, $7→nessuno, $8→$9."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→nessuno, $4→nessuno, $5→$6, $7→nessuno, $8→$9."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→nessuno, $4→$5, $6→nessuno, $7→$8."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→$4, $5→$6, $7→nessuno, $8→nessuno, $9→$10."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→$3, $4→$5, $6→nessuno, $7→nessuno, $8→$9."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→nessuno, $4→$5, $6→nessuno, $7→nessuno, $8→$9."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→$4, $5→nessuno, $6→nessuno, $7→$8."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→$4, $5→nessuno, $6→nessuno, $7→nessuno, $8→$9."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→$3, $4→nessuno, $5→nessuno, $6→nessuno, $7→$8."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→$2, $3→nessuno, $4→nessuno, $5→nessuno, $6→nessuno, $7→$8."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+)\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→nessuno, $4→nessuno, $5→nessuno, $6→$7."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→$4, $5→$6, $7→$8, $9→$10, $11→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→$3, $4→$5, $6→$7, $8→$9, $10→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→nessuno, $4→$5, $6→$7, $8→$9, $10→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→$4, $5→$6, $7→$8, $9→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→$4, $5→nessuno, $6→$7, $8→$9, $10→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→$3, $4→nessuno, $5→$6, $7→$8, $9→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→nessuno, $4→nessuno, $5→$6, $7→$8, $9→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→nessuno, $4→$5, $6→$7, $8→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→$4, $5→$6, $7→nessuno, $8→$9, $10→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→$3, $4→$5, $6→nessuno, $7→$8, $9→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→nessuno, $4→$5, $6→nessuno, $7→$8, $9→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→$4, $5→nessuno, $6→$7, $8→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→$4, $5→nessuno, $6→nessuno, $7→$8, $9→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→$3, $4→nessuno, $5→nessuno, $6→$7, $8→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→nessuno, $4→nessuno, $5→nessuno, $6→$7, $8→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→nessuno, $4→nessuno, $5→$6, $7→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→$4, $5→$6, $7→$8, $9→nessuno, $10→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→$3, $4→$5, $6→$7, $8→nessuno, $9→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→nessuno, $4→$5, $6→$7, $8→nessuno, $9→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→$4, $5→$6, $7→nessuno, $8→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→$4, $5→nessuno, $6→$7, $8→nessuno, $9→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→$3, $4→nessuno, $5→$6, $7→nessuno, $8→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→nessuno, $4→nessuno, $5→$6, $7→nessuno, $8→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→nessuno, $4→$5, $6→nessuno, $7→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→$4, $5→$6, $7→nessuno, $8→nessuno, $9→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→$3, $4→$5, $6→nessuno, $7→nessuno, $8→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→nessuno, $4→$5, $6→nessuno, $7→nessuno, $8→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→$4, $5→nessuno, $6→nessuno, $7→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→$4, $5→nessuno, $6→nessuno, $7→nessuno, $8→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→$3, $4→nessuno, $5→nessuno, $6→nessuno, $7→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→(#\\d+), (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→$2, $3→nessuno, $4→nessuno, $5→nessuno, $6→nessuno, $7→nessuno."
+    ],
+    [
+      "Votes: (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody, (#\\d+)→nobody\\.",
+      "Voti · $1→nessuno, $2→nessuno, $3→nessuno, $4→nessuno, $5→nessuno, $6→nessuno."
+    ],
+    ["Round (\\d+): (#\\d+) is a TERRORIST\\.", "Round $1 · $2 è TERRORISTA."],
+    ["Round (\\d+): (#\\d+) is not a terrorist\\.", "Round $1 · $2 non è terrorista."],
+    ["Round (\\d+): (#\\d+) met (#\\d+), who was newly infected\\.", "Round $1 · $2 ha incontrato $3, nuovo contagio."],
+    ["Round (\\d+): (#\\d+) met (#\\d+), who was not newly infected\\.", "Round $1 · $2 ha incontrato $3, nessun nuovo contagio."],
+    ["Round (\\d+): (#\\d+) met nobody\\.", "Round $1 · $2 non ha incontrato nessuno."],
+    ["Round (\\d+): everyone has met someone\\. New infections: (\\d+)\\.", "Round $1 · Incontri conclusi. Nuovi contagi · $2."],
+    ["(#\\d+) goes into quarantine and is a TERRORIST\\.", "$1 va in quarantena ed è TERRORISTA."],
+    ["(#\\d+) goes into quarantine and is not a terrorist\\.", "$1 va in quarantena e non è terrorista."],
+    ["(\\d+) new infections in one round", "$1 nuovi contagi in un round"],
+    ["(\\{[a-z0-9-]+\\}) quarantined: the last terrorist caught", "$1 in quarantena, ultimo terrorista catturato"]
+  ]
+}

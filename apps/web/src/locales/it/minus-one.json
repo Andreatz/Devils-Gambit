@@ -1,0 +1,25 @@
+{
+  "name": "Scartane una",
+  "short": "Tieni la carta più bassa che nessun altro ha tenuto e vinci il piatto.",
+  "strings": {
+    "Waiting for the others to show…": "In attesa delle carte altrui…",
+    "Pick two cards to show.": "Scegli due carte da mostrare.",
+    "You keep {card}. Waiting…": "Tieni {card}. Attendi…",
+    "Keep one of your two cards.": "Tieni una delle due carte.",
+    "You win {pot} with the {card}.": "Vinci {pot} con {card}.",
+    "{name} wins {pot} with the {card}.": "{name} vince {pot} con {card}.",
+    "No unique card: nobody scores.": "Nessuna carta unica. Nessun punto.",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "ready": "pronto",
+    "thinking…": "sta pensando…",
+    "Round {n}: kept {cards} → {name} +{pot}": "Round {n} · carte tenute {cards} → {name} +{pot}",
+    "Round {n}: kept {cards} → no winner": "Round {n} · carte tenute {cards} → nessun vincitore",
+    "keep": "tieni",
+    "Show {a} and {b}": "Mostra {a} e {b}",
+    "Show two cards": "Mostra due carte",
+    "Keys 1–9 and 0 (for 10) pick cards, Enter shows.": "1–9 e 0 (per il 10) per scegliere, Invio per mostrare."
+  },
+  "patterns": [
+    ["A lone (\\d+) takes the pot of (\\d+)", "Un solo $1 vince il piatto di $2"]
+  ]
+}

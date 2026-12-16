@@ -1,0 +1,24 @@
+{
+  "name": "Go con i muri",
+  "short": "Delimita l’area più grande per le tue due pedine sulla griglia 7×7.",
+  "strings": {
+    "Tap one of your pieces.": "Tocca una tua pedina.",
+    "Tap where it goes (or keep it), then pick a side for the wall.": "Tocca la destinazione o resta fermo, poi scegli il lato del muro.",
+    "Game over.": "Fine partita.",
+    "{name} is building…": "{name} sta costruendo…",
+    "Turn {n}": "Turno {n}",
+    "your move": "tocca a te",
+    "sealed in": "zona chiusa",
+    "Wall side": "Lato del muro",
+    "Top": "Alto",
+    "Left": "Sinistra",
+    "Right": "Destra",
+    "Bottom": "Basso",
+    "Arrow keys build the wall on that side; Esc cancels.": "Frecce per costruire sul lato scelto, Esc annulla."
+  },
+  "patterns": [
+    ["Wall seals off (\\d+) squares", "Muro che racchiude $1 caselle"],
+    ["(\\{[a-z0-9-]+\\}) shut in with only 1 square", "A $1 resta una sola casella"],
+    ["(\\{[a-z0-9-]+\\}) shut in with only (\\d+) squares", "A $1 restano solo $2 caselle"]
+  ]
+}

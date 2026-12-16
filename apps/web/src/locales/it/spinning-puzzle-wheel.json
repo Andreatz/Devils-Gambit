@@ -1,0 +1,33 @@
+{
+  "name": "La ruota dei puzzle",
+  "short": "Completa con la squadra le sei sagome nel minor numero di turni.",
+  "strings": {
+    "You": "Tu",
+    "Puzzle wheel": "Ruota dei puzzle",
+    "done": "fatto",
+    "Your turn: quick!": "Tocca a te, presto!",
+    "{name}'s turn · {n} turns left": "Tocca a {name} · restano {n} turni",
+    "Current puzzle": "Puzzle attuale",
+    "Place one piece on the shape (or take one back).": "Piazza un pezzo sulla sagoma o riprendine uno.",
+    "{name} is on puzzle {n}…": "{name} affronta il puzzle {n}…",
+    "↻ Turn": "↻ Ruota",
+    "⇋ Flip": "⇋ Ribalta",
+    "Pass": "Passa",
+    "Take back": "Riprendi",
+    "Place": "Piazza",
+    "100 per finished shape; all six: +10 per turn left.": "100 per sagoma completa. Tutte e sei, +10 per turno rimasto.",
+    "Keys: 1–4 pick, R turns, F flips, arrows move, Enter places, P passes.": "1–4 scegli, R ruota, F ribalta, frecce sposta, Invio piazza, P passa.",
+    "You: placed a piece": "Hai piazzato un pezzo",
+    "You: took a piece back": "Hai ripreso un pezzo",
+    "You: passed": "Hai passato",
+    "You: ran out of time": "Tempo scaduto per te"
+  },
+  "patterns": [
+    ["(.+): placed a piece", "$1 ha piazzato un pezzo"],
+    ["(.+): took a piece back", "$1 ha ripreso un pezzo"],
+    ["(.+): passed", "$1 ha passato"],
+    ["(.+): ran out of time", "Tempo scaduto per $1"],
+    ["Perfect wheel: all six in (\\d+) turns", "Ruota perfetta, sei sagome in $1 turni"],
+    ["All six shapes done, (\\d+) turns to spare", "Sei sagome complete con $1 turni rimasti"]
+  ]
+}

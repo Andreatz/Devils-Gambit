@@ -1,0 +1,39 @@
+{
+  "name": "Bandiere del mondo",
+  "short": "Memorizza le bandiere e riconoscile tra quelle simili.",
+  "strings": {
+    "Flag": "Bandiera",
+    "Next: overtime": "Segue lo spareggio",
+    "Next: round {n} of {total}": "Prossimo round {n} di {total}",
+    "Overtime {n}": "Spareggio {n}",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "done": "fatto",
+    "marking…": "sceglie…",
+    "waits": "attende",
+    "ready": "pronto",
+    "+{n}": "+{n}",
+    "Flag {n} of {total}": "Bandiera {n} di {total}",
+    "{n} flags, one second each. Watch closely.": "{n} bandiere, un secondo ciascuna. Osserva bene.",
+    "Remember the colours and which way they run.": "Ricorda i colori e la direzione delle fasce.",
+    "You sit this overtime out; watch along.": "In questo spareggio puoi solo osservare.",
+    "You sit this overtime out.": "Non partecipi allo spareggio.",
+    "Locked in. Waiting for the others…": "Scelta confermata. In attesa degli altri…",
+    "Tap the {n} flags you saw.": "Tocca le {n} bandiere che hai visto.",
+    "Confirm ({n} of {total})": "Conferma ({n} di {total})",
+    "Keys: arrows move, Space marks, Enter confirms.": "Frecce per spostarti, Spazio per selezionare, Invio per confermare.",
+    "You sat that round out.": "Hai saltato questo round.",
+    "You got {n} of {total} right.": "Hai indovinato {n} bandiere su {total}.",
+    "Green: right. Red: wrong mark. Gold: a flag you missed.": "Verde se corretta, rosso se errata, oro se dimenticata.",
+    "A tie at the top: overtime with {n} flags.": "Parità in testa. Spareggio con {n} bandiere.",
+    "A tie at the top: the tied players play overtime with {n} flags.": "Parità in testa. I primi si sfidano su {n} bandiere.",
+    "Waiting for the others…": "In attesa degli altri…",
+    "Start": "Inizia",
+    "Next round": "Round successivo",
+    "Keys: Enter goes on.": "Premi Invio per continuare.",
+    "Overtime won by one flag": "Spareggio vinto per una bandiera"
+  },
+  "patterns": [
+    ["All (\\d+) flags right", "Tutte e $1 le bandiere corrette"],
+    ["(\\d+) marks already: take one off first", "Hai già selezionato $1 bandiere. Deselezionane una"]
+  ]
+}

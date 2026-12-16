@@ -1,0 +1,34 @@
+{
+  "name": "La bilancia",
+  "short": "Deduci insieme al compagno i pesi segreti dei cinque blocchi A–E.",
+  "strings": {
+    "You": "Tu",
+    "nothing": "niente",
+    "left heavier": "più pesante a sinistra",
+    "right heavier": "più pesante a destra",
+    "balanced": "in equilibrio",
+    "Balance scale": "Bilancia a due piatti",
+    "No weighings yet.": "Nessuna pesata ancora.",
+    "vs": "contro",
+    "Left": "Sinistra",
+    "Right": "Destra",
+    "left": "sinistra",
+    "right": "destra",
+    "off": "fuori",
+    "Your weighing: tap blocks to put them on a pan.": "Tocca i blocchi da mettere sui piatti.",
+    "{name} is weighing…": "{name} sta pesando…",
+    "Answer now": "Rispondi ora",
+    "Weigh": "Pesa",
+    "Keys: A–E move a block (off → left → right), Enter weighs.": "A–E sposta un blocco (fuori → sinistra → destra), Invio pesa.",
+    "Sent. Waiting for your teammate…": "Inviato. In attesa del compagno…",
+    "Write down every block’s weight (1–9, all different).": "Indica il peso di ciascun blocco (1–9, tutti diversi).",
+    "Send answer": "Invia risposta",
+    "Keys: A–E pick a block, 1–9 write its weight, Enter sends.": "A–E scegli il blocco, 1–9 indica il peso, Invio invia.",
+    "Weighing · {n} of {total} left": "Pesate rimaste · {n} di {total}",
+    "Answer in secret": "Rispondi in segreto",
+    "Five blocks, different whole weights 1–9 g. 150 points per block everyone gets right; all five right: +50 per unused weighing.": "Cinque pesi interi diversi da 1 a 9 g. 150 punti per blocco indovinato da tutti. Tutti esatti, +50 per pesata risparmiata."
+  },
+  "patterns": [
+    ["All five weights right, (\\d+) weighings to spare", "Cinque pesi corretti con $1 pesate risparmiate"]
+  ]
+}

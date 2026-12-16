@@ -1,0 +1,24 @@
+{
+  "name": "Mancala in equilibrio",
+  "short": "Riempi il deposito bilanciando i tre colori.",
+  "strings": {
+    "Mancala ring": "Anello del mancala",
+    "Game over": "Fine partita",
+    "Your turn": "Tocca a te",
+    "{n} turns left": "Restano {n} turni",
+    "{name} to move": "Tocca a {name}",
+    "You sowed {n}": "Hai seminato {n}",
+    "{name} sowed {n}": "{name} ha seminato {n}",
+    ", captured {n}": ", catture · {n}",
+    ", extra turn": ", turno extra",
+    "Sow first:": "Primo colore",
+    "red": "rosso",
+    "green": "verde",
+    "blue": "blu",
+    "Points = 50 × your weakest colour in the store + all its stones.": "Punti = 50 × quantità del colore meno presente nel deposito + tutte le pietre nel deposito.",
+    "Keys: 1–{n} sow from a pit, R / G / B pick the first colour.": "1–{n} per la buca, R/G/B per il primo colore."
+  },
+  "patterns": [
+    ["(\\d+) stones captured from (\\{[a-z0-9-]+\\})", "$1 pietre catturate a $2"]
+  ]
+}

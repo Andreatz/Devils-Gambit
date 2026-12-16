@@ -1,0 +1,24 @@
+{
+  "name": "Gomoku a punti",
+  "short": "Raggiungi 15 punti formando file di pedine prima del bot.",
+  "strings": {
+    "{name} won.": "Vince {name}.",
+    "The board is full and the points are equal: a draw.": "Griglia piena a pari punti. Pareggio.",
+    "Tap again (or Place) to put your stone here.": "Tocca di nuovo o premi Piazza per mettere qui la pedina.",
+    "Your turn: tap an empty square.": "Tocca a te. Scegli una casella libera.",
+    "{name} is thinking…": "{name} sta pensando…",
+    "Your stone scored +{n}.": "La tua pedina vale +{n}.",
+    "{name} scored +{n}.": "{name} ottiene +{n}.",
+    "First to {n} points": "Vince chi arriva a {n} punti",
+    "Square {n}: {state}": "Casella {n} · {state}",
+    "empty": "libera",
+    "yours": "tua",
+    "Place": "Piazza",
+    "A line of 3 scores 1, of 4 scores 3, of 5 or more scores 6.": "Una fila di 3 vale 1, di 4 vale 3, di almeno 5 vale 6.",
+    "Keys: arrows move, Enter places.": "Frecce per spostarti, Invio per piazzare."
+  },
+  "patterns": [
+    ["(\\d+) points with one stone", "$1 punti con una pedina"],
+    ["Comeback win from (\\d+) points behind", "Vittoria in rimonta da $1 punti di svantaggio"]
+  ]
+}

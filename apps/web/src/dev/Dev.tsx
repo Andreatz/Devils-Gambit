@@ -17,7 +17,7 @@ const PAGES = [
   {
     id: 'book-of-souls',
     name: 'Book of Souls',
-    line: 'Every game’s record in one table: rules page, Hungarian texts, show pages, icon and tests, with what is missing.',
+    line: 'Every game’s record in one table: rules page, Italian texts, show pages, icon and tests, with what is missing.',
   },
 ];
 

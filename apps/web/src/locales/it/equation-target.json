@@ -1,0 +1,16 @@
+{
+  "name": "Piramide di equazioni",
+  "short": "Raggiungi il numero richiesto usando tre carte in ciascuno dei cinque round.",
+  "strings": {
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Last round:": "Ultimo round",
+    "right, +{n}": "esatto, +{n}",
+    "{given} – the answer: {answer}": "{given} – risposta corretta {answer}",
+    "no answer": "nessuna risposta",
+    "Target:": "Obiettivo",
+    "Tap three cards; tap an operator to change it.": "Tocca tre carte e cambia i segni toccandoli.",
+    "Submit": "Invia",
+    "Keys: 1–9, 0 pick the cards in order, + − * set the operators, Enter submits.": "1–9 e 0 per le carte, + − * per i segni, Invio per confermare.",
+    "All five targets hit": "Tutti e cinque gli obiettivi raggiunti"
+  }
+}

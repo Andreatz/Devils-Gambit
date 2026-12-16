@@ -1,0 +1,24 @@
+{
+  "name": "Conquista del prato",
+  "short": "Occupa più caselle degli altri sul campo 14×14.",
+  "strings": {
+    "Encore: place again!": "Bis! Piazza ancora!",
+    "Your turn": "Tocca a te",
+    "{name} to move": "Tocca a {name}",
+    "Territory board": "Campo di gioco",
+    "Pick a piece, tap the board to put it there, then Place.": "Scegli un pezzo, tocca la destinazione e premi Piazza.",
+    "{name} is placing…": "{name} sta piazzando…",
+    "Turn": "Ruota",
+    "Flip": "Ribalta",
+    "Leap": "Salto",
+    "Must touch your squares": "Deve toccare le tue caselle",
+    "Squares taken": "Caselle occupate",
+    "Place": "Piazza",
+    "{n} sq": "{n} caselle",
+    "⟳ encore: place again · ↗ leap: one later piece anywhere. 10 points per square.": "⟳ Bis per giocare ancora · ↗ Salto per una posa libera futura. 10 punti a casella.",
+    "Keys: 1–3 pick, R turns, F flips, arrows move, L leap, Enter places.": "1–3 scegli, R ruota, F ribalta, frecce sposta, L salto, Invio piazza.",
+    "Leap grabs two key squares": "Salto su due caselle speciali",
+    "Leap grabs an encore square": "Salto su una casella Bis",
+    "Leap grabs another leap": "Salto che conquista un altro salto"
+  }
+}

@@ -1,23 +1,18 @@
-// English / Hungarian (docs/design.md, Language). The English text is the key: t('Search games')
-// gives the Hungarian when the page is in Hungarian and a translation exists, else the English.
-// Translations live in locales/hu/: common.ts for the page around the games, and <game-id>.ts for
-// each game (its Hungarian name and short text, its screen's strings, and patterns for the lines
-// the rules write, such as logs). A game's Hungarian How to play is locales/hu/howto/<game-id>.md.
-
+// The English source keys stay stable across locales and server messages.
 import { useSyncExternalStore } from 'react';
 
-export type Lang = 'en' | 'hu';
+export type Lang = 'en' | 'it';
 
 /** One locale file: plain strings, patterns for built lines, and (for a game) its name and short. */
 export type Locale = {
   name?: string;
   short?: string;
   strings?: Record<string, string>;
-  /** [English pattern, Hungarian replacement]: the whole line must match; $1, $2 … are the groups. */
+  /** [English pattern, Italian replacement]: the whole line must match; $1, $2 … are the groups. */
   patterns?: [string, string][];
 };
 
-const FILES = import.meta.glob<Locale>('./locales/hu/*.ts', { eager: true, import: 'default' });
+const FILES = import.meta.glob<Locale>('./locales/it/*.json', { eager: true, import: 'default' });
 
 // Each file keeps its own strings and patterns: the game being played is asked first, so the same
 // English word can read differently in two games; then the page's common words. Only on the picker
@@ -25,12 +20,12 @@ const FILES = import.meta.glob<Locale>('./locales/hu/*.ts', { eager: true, impor
 type Table = { strings: Record<string, string>; patterns: [RegExp, string][] };
 const table = (l: Locale): Table => ({
   strings: l.strings ?? {},
-  patterns: (l.patterns ?? []).map(([en, hu]): [RegExp, string] => [new RegExp(`^(?:${en})$`), hu]),
+  patterns: (l.patterns ?? []).map(([en, it]): [RegExp, string] => [new RegExp(`^(?:${en})$`), it]),
 });
 const GAMES: Record<string, Locale> = {};
 const TABLES: Record<string, Table> = {};
 for (const [path, locale] of Object.entries(FILES)) {
-  const id = path.slice(path.lastIndexOf('/') + 1, -3);
+  const id = path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'));
   TABLES[id] = table(locale);
   if (id !== 'common') GAMES[id] = locale;
 }
@@ -47,9 +42,9 @@ const KEY = 'wp-lang';
 function initial(): Lang {
   try {
     const saved = localStorage.getItem(KEY);
-    if (saved === 'en' || saved === 'hu') return saved;
+    if (saved === 'en' || saved === 'it') return saved;
   } catch {}
-  return navigator.language?.toLowerCase().startsWith('hu') ? 'hu' : 'en';
+  return 'it';
 }
 
 let lang: Lang = initial();
@@ -89,8 +84,8 @@ export function t(en: string, vars?: Record<string, string | number>): string {
   if (lang === 'en') return fill(en, vars);
   const order = scope ? [scope, 'common'] : ['common', ...ORDER];
   for (const id of order) {
-    const hu = id ? TABLES[id]?.strings[en] : undefined;
-    if (hu !== undefined) return fill(hu, vars);
+    const it = id ? TABLES[id]?.strings[en] : undefined;
+    if (typeof it === 'string') return fill(it, vars);
   }
   for (const id of order) {
     for (const [re, rep] of (id && TABLES[id]?.patterns) || []) if (re.test(en)) return en.replace(re, rep);
@@ -98,12 +93,16 @@ export function t(en: string, vars?: Record<string, string | number>): string {
   return fill(en, vars);
 }
 
-/** A game's Hungarian name, shown under the English one in Hungarian; null in English. */
-export function huName(id: string): string | null {
-  return lang === 'hu' ? (GAMES[id]?.name ?? null) : null;
+/** A game's Italian name, used in the catalogue and search; null in English. */
+export function localizedName(id: string): string | null {
+  return lang === 'it' ? (GAMES[id]?.name ?? null) : null;
 }
 
 /** A game's short text in the page's language. */
 export function gameShort(id: string, en: string): string {
-  return (lang === 'hu' && GAMES[id]?.short) || en;
+  return (lang === 'it' && GAMES[id]?.short) || en;
+}
+
+export function gameTitle(id: string, original: string): string {
+  return localizedName(id) ?? original;
 }

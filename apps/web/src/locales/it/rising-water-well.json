@@ -1,0 +1,30 @@
+{
+  "name": "Il pozzo che si riempie",
+  "short": "Risolvi quattro enigmi e fuggi prima che il pozzo si riempia.",
+  "strings": {
+    "red": "rosso",
+    "blue": "blu",
+    "gold": "oro",
+    "circle": "cerchio",
+    "triangle": "triangolo",
+    "square": "quadrato",
+    "star": "stella",
+    "How many {shape}s of any colour?": "Quante figure di tipo «{shape}» ci sono in tutto?",
+    "How many {colour} {shape}s?": "Quante figure di tipo «{shape}» e colore {colour} ci sono?",
+    "The scratches follow a rule. How many marks come next?": "I graffi seguono una regola. Quanti segni vengono dopo?",
+    "Both scales balance. How many circles weigh as much as one triangle?": "Le bilance sono in equilibrio. Quanti cerchi pesano come un triangolo?",
+    "Each symbol stands for a number. What is the last sum?": "Ogni simbolo rappresenta un numero. Quanto vale l’ultima somma?",
+    "This clock is seen in the water below it. What hour does the real clock show?": "L’orologio si riflette nell’acqua sotto di esso. Che ora indica davvero?",
+    "Riddle {n} of {total}": "Enigma {n} di {total}",
+    "The riddle on the well wall": "Enigma sulla parete del pozzo",
+    "{n} of {total} locks open": "Serrature aperte · {n} di {total}",
+    "{n} is wrong: the water rises!": "{n} è sbagliato. L’acqua sale!",
+    "Give up": "Rinuncia",
+    "The grate opens: you climb out!": "La grata si apre. Sei fuori!",
+    "The well is full.": "Il pozzo è pieno."
+  },
+  "patterns": [
+    ["Flawless escape, (\\d+:\\d\\d) to spare", "Fuga perfetta, restano $1"],
+    ["Out of the well with (\\d+:\\d\\d) left", "Fuori dal pozzo con $1 di anticipo"]
+  ]
+}

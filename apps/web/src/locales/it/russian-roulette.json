@@ -1,0 +1,32 @@
+{
+  "name": "Roulette di vernice",
+  "short": "Conserva più vite degli avversari nella sfida con la vernice.",
+  "strings": {
+    "{name} spun the drum.": "{name} ha fatto girare la ruota.",
+    "{name} pulled: click, safe.": "Prova di {name} · clic, tutto bene.",
+    "{name} pulled: SPLAT, hit!": "Prova di {name} · SPLASH, colpito!",
+    "Both charges spent: the drum is reloaded.": "Vernice esaurita. La ruota si riempie di nuovo.",
+    "The drum": "La ruota",
+    "Your turn: act, then pull.": "Tocca a te. Scegli un’azione e poi premi Prova.",
+    "{name} has the drum…": "La ruota è di {name}…",
+    "The show is over.": "Spettacolo finito.",
+    "Pull {n} of {total}": "Prova {n} di {total}",
+    "Charges left": "Schizzi rimasti",
+    "Table odds: {n} in {total}": "Probabilità · {n} su {total}",
+    "out": "fuori",
+    "Your credits:": "I tuoi crediti",
+    "(secret)": "(segreti)",
+    "Peek:": "Anteprima",
+    "CHARGED": "VERNICE",
+    "empty": "vuoto",
+    "Peek": "Sbircia",
+    "Spin": "Gira",
+    "Tamper": "Sposta",
+    "Pull": "Prova",
+    "P peek · S spin · T tamper · Space pull.": "P sbircia · S gira · T sposta · Spazio prova."
+  },
+  "patterns": [
+    ["Last life, (\\d+) charges in (\\d+) chambers: click", "Ultima vita, $1 schizzi su $2 spazi · clic"],
+    ["Out: (\\{[a-z0-9-]+\\}) is the last one standing", "Eliminazione, resta solo $1"]
+  ]
+}

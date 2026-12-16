@@ -114,11 +114,19 @@ pub const PREVIEW_SEED: u64 = 7;
 /// A game for the page: the human in seat 0, bots ("bot-1", "bot-2", …) in the
 /// other seats the game needs (`GameInfo::seats`), playing by themselves on tick.
 pub fn new_table(game_id: &str, seed: u64) -> Result<Box<dyn Session>, String> {
+    new_table_localized(game_id, seed, "en")
+}
+
+pub fn new_table_localized(game_id: &str, seed: u64, language: &str) -> Result<Box<dyn Session>, String> {
     let info = catalogue().into_iter().find(|g| g.id == game_id).ok_or_else(|| format!("Unknown game: {game_id}"))?;
     let bots: Vec<String> = (1..info.seats()).map(|i| format!("bot-{i}")).collect();
     let mut players = vec![YOU.to_string()];
     players.extend(bots.iter().cloned());
-    let inner = new_session(game_id, &players, seed)?;
+    let inner = if game_id == "word-block-tower" && language == "it" {
+        session::<games::word_block_tower::ItalianTower>(&players, seed)?
+    } else {
+        new_session(game_id, &players, seed)?
+    };
     Ok(if bots.is_empty() { inner } else { with_bots(inner, bots, seed) })
 }
 

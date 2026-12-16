@@ -6,7 +6,7 @@ import { GameIcon } from './GameIcon';
 import { GameIdContext, nameOf } from './games/common';
 import { SCREENS } from './games/registry';
 import { HowToPlay, rulesHidden } from './HowTo';
-import { currentLang, gameShort, setGameScope, t, useLang } from './i18n';
+import { currentLang, gameShort, gameTitle, setGameScope, t, useLang } from './i18n';
 import { setPaused, start, stop, usePlay } from './play';
 import { Replay } from './Replay';
 import { RulesView } from './Rules';
@@ -88,10 +88,7 @@ function Picker({ games }: { games: GameInfo[] }) {
         <div className="hero-text">
           <p className="wip">{t('Under construction')}</p>
           <p className="label tagline">{t('A digital arena of strategy')}</p>
-          <h1 className="title">
-            Wicked Plan
-            {lang === 'hu' && <span className="title-hu">(Gonosz terv)</span>}
-          </h1>
+          <h1 className="title">Wicked Plan</h1>
           <p className="lead">
             {t('Puzzles, bluffs and duels. Think ahead, trust carefully: in the games for several players you face bots.')}
           </p>
@@ -177,12 +174,12 @@ function Picker({ games }: { games: GameInfo[] }) {
             {/* Desktop only: the games found, small icon and name, A to Z. */}
             <ul className="side-list">
               {[...shown]
-                .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+                .sort((a, b) => gameTitle(a.id, a.name).localeCompare(gameTitle(b.id, b.name), lang))
                 .map((g) => (
                   <li key={g.id}>
                     <button type="button" className={`kind-${g.kind}`} onClick={() => start(g.id)}>
                       <GameIcon id={g.id} neon />
-                      <span>{g.name}</span>
+                      <span>{gameTitle(g.id, g.name)}</span>
                     </button>
                   </li>
                 ))}
@@ -244,7 +241,7 @@ function Picker({ games }: { games: GameInfo[] }) {
                         <CardBadges g={g} />
                         <button type="button" className="game-btn" onClick={() => start(g.id)}>
                           <span className="game-head">
-                            <strong>{g.name}</strong>
+                            <strong>{gameTitle(g.id, g.name)}</strong>
                           </span>
                           <span className="game-short">{gameShort(g.id, g.short)}</span>
                           {/* The card's foot: players on the left, where it was on the show on the right. */}
@@ -278,7 +275,7 @@ function Picker({ games }: { games: GameInfo[] }) {
           <a href="https://mazsola739.github.io/mazsola739/" target="_blank" rel="noreferrer">
             {t('Portfolio')}
           </a>
-          <a href="https://github.com/mazsola739/wicked-plan" target="_blank" rel="noreferrer">
+          <a href="https://github.com/Andreatz/Devils-Gambit" target="_blank" rel="noreferrer">
             {t('Source code')}
           </a>
         </nav>
@@ -330,7 +327,7 @@ function Aired({ id }: { id: string }) {
   const day = stageOf(id).startsWith('d') ? ` day-${stageOf(id).slice(1)}` : '';
   return (
     <span className={`aired season-${seasonOf(id)}`}>
-      <span className="aired-season">{season}</span> · <span className={`aired-stage${day}`}>{stage}</span>
+      <span className="aired-season">{season}</span> · <span className={`aired-stage${day}`}>{t(stage)}</span>
     </span>
   );
 }
@@ -378,7 +375,7 @@ function GameView({ info, view, results }: { info: GameInfo; view: unknown; resu
         )}
       </nav>
       {rules ? (
-        <HowToPlay key={info.id} id={info.id} name={info.name} onClose={() => setRules(false)} />
+        <HowToPlay key={info.id} id={info.id} name={gameTitle(info.id, info.name)} onClose={() => setRules(false)} />
       ) : (
         <Board info={info} view={view} results={results} Screen={Screen} />
       )}
@@ -422,7 +419,7 @@ function Results({ info, results }: { info: GameInfo; results: PlayerResult[] })
   return (
     <section className="card result">
       <Emblem className="result-emblem" />
-      <div className="label">{info.name}</div>
+      <div className="label">{gameTitle(info.id, info.name)}</div>
       <h2>{heading(results, mine)}</h2>
       <div className="score big">{t('{n} points', { n: mine?.points ?? 0 })}</div>
       {results.length > 1 && (
@@ -454,6 +451,7 @@ function heading(results: PlayerResult[], mine: PlayerResult | undefined): strin
   // Team games give every seat the same rank and points.
   if (results.every((r) => r.rank === 1 && r.points === results[0]?.points)) return t('Team result');
   if (mine?.rank === 1) return t('You won!');
+  if (currentLang() === 'it') return `Posizione finale · ${mine?.rank ?? 0}º posto`;
   return currentLang() === 'hu' ? `${mine?.rank ?? 0}. lettél` : `You came ${ordinal(mine?.rank ?? 0)}`;
 }
 

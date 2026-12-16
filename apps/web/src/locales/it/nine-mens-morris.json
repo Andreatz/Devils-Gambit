@@ -1,0 +1,22 @@
+{
+  "name": "Il mulino",
+  "short": "Riduci l’avversario a due pedine o impediscigli di muovere.",
+  "strings": {
+    "Place a piece on an empty point.": "Piazza una pedina su un punto libero.",
+    "Pick a piece, then a neighbouring empty point.": "Scegli una pedina e un punto libero vicino.",
+    "Three pieces left: a piece may fly to any empty point.": "Restano tre pedine. Puoi saltare su ogni punto libero.",
+    "Mill! Remove one of the glowing pieces.": "Mulino! Rimuovi una pedina illuminata.",
+    "Game over.": "Fine partita.",
+    "{name} is thinking…": "{name} sta pensando…",
+    "Turn {n}": "Turno {n}",
+    "your move": "tocca a te",
+    "Morris board": "Tavoliere del mulino",
+    "{n} on board": "{n} in gioco",
+    "Click a piece, then where it goes. Esc cancels.": "Scegli una pedina e la destinazione. Esc annulla."
+  },
+  "patterns": [
+    ["Mill closed: (\\{[a-z0-9-]+\\}) is down to 2 pieces", "Mulino chiuso, a $1 restano 2 pedine"],
+    ["(\\{[a-z0-9-]+\\}) blocked in, not a move left", "$1 senza mosse disponibili"],
+    ["Two mills closed with one piece", "Due mulini con una sola pedina"]
+  ]
+}

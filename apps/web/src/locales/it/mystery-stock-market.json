@@ -1,0 +1,126 @@
+{
+  "name": "Borsa misteriosa",
+  "short": "Ottieni il patrimonio più alto dopo 24 round tra denaro e azioni.",
+  "strings": {
+    "Price chart": "Grafico dei prezzi",
+    "Market closed": "Mercato chiuso",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Cash": "Liquidità",
+    "Worth": "Patrimonio",
+    "you hold {n}": "ne hai {n}",
+    "Last round:": "Ultimo round",
+    "{n} shares net": "{n} azioni nette",
+    "held by {n} of {total}": "in mano a {n} su {total}",
+    "Sell {n}": "Vendi {n}",
+    "Buy {n}": "Compra {n}",
+    "Sell all": "Vendi tutto",
+    "Buy max ({n})": "Compra il massimo ({n})",
+    "Done for this round": "Termina il round",
+    "See results": "Vedi risultati",
+    "Keys: 1–7 pick a stock, B buys one, S sells one, Enter is Done.": "1–7 per il titolo, B compra una quota, S vende una quota, Invio termina.",
+    "Your clue: {clue}.": "Il tuo indizio · {clue}.",
+    "The ten possible rules": "Le dieci regole possibili",
+    "The market opens. Every stock costs 10,000.": "Apre il mercato. Ogni titolo costa 10.000.",
+    "The market is closed. All rules revealed.": "Mercato chiuso. Tutte le regole sono svelate.",
+    "Steady": "Stabile",
+    "+5% every round": "+5% ogni round",
+    "Seesaw": "Altalena",
+    "+20% after odd rounds, −15% after even rounds": "+20% dopo i round dispari, −15% dopo quelli pari",
+    "Crowd": "Folla",
+    "+4% per share bought by everyone this round, −4% per share sold (max ±40%)": "+4% per azione comprata nel round, −4% per azione venduta (massimo ±40%)",
+    "Contrarian": "Controcorrente",
+    "the opposite of Crowd": "il contrario di Folla",
+    "Shadow": "Ombra",
+    "the same change as one other stock this round": "stessa variazione di un altro titolo nel round",
+    "Mirror": "Specchio",
+    "the opposite change of one other stock this round": "variazione opposta a quella di un altro titolo nel round",
+    "Bubble": "Bolla",
+    "+12% a round until a secret round (12–18), then −60% once, then −5% a round": "+12% a round fino a un round segreto tra il 12 e il 18, poi −60% una volta e −5% a round",
+    "Dice": "Dadi",
+    "a random change from −25% to +25%": "variazione casuale fra −25% e +25%",
+    "Lonely": "Solitario",
+    "−10% when more than half the players hold it, +12% otherwise": "−10% se lo possiede più della metà dei giocatori, altrimenti +12%",
+    "Calendar": "Calendario",
+    "+30% after every 4th round, −6% after the others": "+30% ogni quarto round, −6% negli altri"
+  },
+  "patterns": [
+    ["Clue for everyone: (.+) follows Steady: \\+5% every round\\.", "Indizio pubblico · $1 segue Stabile · +5% ogni round."],
+    ["(.+) follows Steady: \\+5% every round", "$1 segue Stabile · +5% ogni round"],
+    ["Steady: \\+5% every round", "Stabile · +5% ogni round"],
+    [
+      "Clue for everyone: (.+) follows Seesaw: \\+20% after odd rounds, −15% after even rounds\\.",
+      "Indizio pubblico · $1 segue Altalena · +20% dopo i round dispari, −15% dopo quelli pari."
+    ],
+    [
+      "(.+) follows Seesaw: \\+20% after odd rounds, −15% after even rounds",
+      "$1 segue Altalena · +20% dopo i round dispari, −15% dopo quelli pari"
+    ],
+    ["Seesaw: \\+20% after odd rounds, −15% after even rounds", "Altalena · +20% dopo i round dispari, −15% dopo quelli pari"],
+    [
+      "Clue for everyone: (.+) follows Crowd: \\+4% per share bought by everyone this round, −4% per share sold \\(max ±40%\\)\\.",
+      "Indizio pubblico · $1 segue Folla · +4% per azione comprata nel round, −4% per azione venduta (massimo ±40%)."
+    ],
+    [
+      "(.+) follows Crowd: \\+4% per share bought by everyone this round, −4% per share sold \\(max ±40%\\)",
+      "$1 segue Folla · +4% per azione comprata nel round, −4% per azione venduta (massimo ±40%)"
+    ],
+    [
+      "Crowd: \\+4% per share bought by everyone this round, −4% per share sold \\(max ±40%\\)",
+      "Folla · +4% per azione comprata nel round, −4% per azione venduta (massimo ±40%)"
+    ],
+    [
+      "Clue for everyone: (.+) follows Contrarian: the opposite of Crowd\\.",
+      "Indizio pubblico · $1 segue Controcorrente · il contrario di Folla."
+    ],
+    ["(.+) follows Contrarian: the opposite of Crowd", "$1 segue Controcorrente · il contrario di Folla"],
+    ["Contrarian: the opposite of Crowd", "Controcorrente · il contrario di Folla"],
+    ["Clue for everyone: (.+) follows Shadow: moves like (.+)\\.", "Indizio pubblico · $1 segue Ombra · segue $2."],
+    ["(.+) follows Shadow: moves like (.+)", "$1 segue Ombra · segue $2"],
+    ["Shadow: moves like (.+)", "Ombra · segue $1"],
+    ["Clue for everyone: (.+) follows Mirror: moves opposite to (.+)\\.", "Indizio pubblico · $1 segue Specchio · andamento opposto a $2."],
+    ["(.+) follows Mirror: moves opposite to (.+)", "$1 segue Specchio · andamento opposto a $2"],
+    ["Mirror: moves opposite to (.+)", "Specchio · andamento opposto a $1"],
+    [
+      "Clue for everyone: (.+) follows Bubble: \\+12% a round, crashes −60% after round (\\d+), then −5% a round\\.",
+      "Indizio pubblico · $1 segue Bolla · +12% a round, crollo del 60% dopo il round $2, poi −5% a round."
+    ],
+    [
+      "(.+) follows Bubble: \\+12% a round, crashes −60% after round (\\d+), then −5% a round",
+      "$1 segue Bolla · +12% a round, crollo del 60% dopo il round $2, poi −5% a round"
+    ],
+    [
+      "Bubble: \\+12% a round, crashes −60% after round (\\d+), then −5% a round",
+      "Bolla · +12% a round, crollo del 60% dopo il round $1, poi −5% a round"
+    ],
+    [
+      "Clue for everyone: (.+) follows Dice: a random change from −25% to \\+25%\\.",
+      "Indizio pubblico · $1 segue Dadi · variazione casuale fra −25% e +25%."
+    ],
+    ["(.+) follows Dice: a random change from −25% to \\+25%", "$1 segue Dadi · variazione casuale fra −25% e +25%"],
+    ["Dice: a random change from −25% to \\+25%", "Dadi · variazione casuale fra −25% e +25%"],
+    [
+      "Clue for everyone: (.+) follows Lonely: −10% when more than half the players hold it, \\+12% otherwise\\.",
+      "Indizio pubblico · $1 segue Solitario · −10% se lo possiede più della metà dei giocatori, altrimenti +12%."
+    ],
+    [
+      "(.+) follows Lonely: −10% when more than half the players hold it, \\+12% otherwise",
+      "$1 segue Solitario · −10% se lo possiede più della metà dei giocatori, altrimenti +12%"
+    ],
+    [
+      "Lonely: −10% when more than half the players hold it, \\+12% otherwise",
+      "Solitario · −10% se lo possiede più della metà dei giocatori, altrimenti +12%"
+    ],
+    [
+      "Clue for everyone: (.+) follows Calendar: \\+30% after every 4th round, −6% after the others\\.",
+      "Indizio pubblico · $1 segue Calendario · +30% ogni quarto round, −6% negli altri."
+    ],
+    [
+      "(.+) follows Calendar: \\+30% after every 4th round, −6% after the others",
+      "$1 segue Calendario · +30% ogni quarto round, −6% negli altri"
+    ],
+    ["Calendar: \\+30% after every 4th round, −6% after the others", "Calendario · +30% ogni quarto round, −6% negli altri"],
+    ["Round (\\d+): best (\\S+) \\(([+-]\\d+)%\\), worst (\\S+) \\(([+-]\\d+)%\\)\\.", "Round $1 · migliore $2 ($3%), peggiore $4 ($5%)."],
+    ["Portfolio up (\\d+)% in one round", "Portafoglio in crescita del $1% in un round"],
+    ["A millionaire at the close: (.+)", "Un milione alla chiusura · $1"]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "La prova divina",
+  "short": "Ottieni la stessa somma su ogni riga, colonna e diagonale.",
+  "strings": {
+    "Board {n} of {total}": "Griglia {n} di {total}",
+    "Use 1–{max} once each; every row, column and diagonal adds up to": "Usa una volta ogni numero da 1 a {max}. Ogni riga, colonna e diagonale deve dare",
+    "Not right yet ({n}×).": "Ancora errato ({n}×).",
+    "Give up": "Rinuncia",
+    "Check": "Verifica",
+    "Keys: type a number, arrows move, Backspace clears, Enter checks.": "Digita i numeri, muoviti con le frecce, cancella con Backspace e verifica con Invio."
+  },
+  "patterns": [
+    ["5×5 square solved, (\\d+:\\d\\d) still on the clock", "Quadrato 5×5 risolto, tempo rimasto $1"]
+  ]
+}

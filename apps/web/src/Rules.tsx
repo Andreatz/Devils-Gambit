@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Dropdown } from './Dropdown';
 import { ANY, activeCount, type Filter, Filters, KINDS, LEVELS, matches, metalIcon } from './Filters';
 import { GameIcon } from './GameIcon';
-import { t, useLang } from './i18n';
+import { gameTitle, t, useLang } from './i18n';
 import { type Links, Markdown, splitTitle } from './Markdown';
 import { start } from './play';
 import { markLeftRules, rulesHref } from './route';
@@ -20,8 +20,8 @@ const RECORDS = import.meta.glob<string>(['../../../docs/show/*.md', '!../../../
   import: 'default',
 });
 
-/** Hungarian versions of the pages, where one is written: docs/show/hu/<id>.md. */
-const RECORDS_HU = import.meta.glob<string>('../../../docs/show/hu/*.md', { query: '?raw', import: 'default' });
+/** Italian versions of the pages, where one is written: docs/show/it/<id>.md. */
+const RECORDS_IT = import.meta.glob<string>('../../../docs/show/it/*.md', { query: '?raw', import: 'default' });
 
 /** A page in the list: a game (with its icon, when it is one of ours) or a season. */
 type Entry = { id: string; name: string; kind?: string; art: boolean };
@@ -32,15 +32,17 @@ const SEASONS: Entry[] = [
   { id: 'season-3', name: 'Season 3: Dead Again', art: false },
 ];
 
-/** A game keeps its English name; the overview and the seasons are named by the page. */
-const label = (e: Entry) => (e.id === '' || e.id.startsWith('season-') ? t(e.name) : e.name);
+const label = (e: Entry) => (e.id === '' || e.id.startsWith('season-') ? t(e.name) : gameTitle(e.id, e.name));
 
 export function RulesView({ page, games }: { page: string; games: GameInfo[] }) {
-  useLang();
+  const lang = useLang();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>(ANY);
   const [kind, setKind] = useState('all');
-  const entries = useMemo(() => [...games].sort((a, b) => a.name.localeCompare(b.name, 'en')), [games]);
+  const entries = useMemo(
+    () => [...games].sort((a, b) => gameTitle(a.id, a.name).localeCompare(gameTitle(b.id, b.name), lang)),
+    [games, lang],
+  );
   const entry = [...SEASONS, ...entries.map(toEntry)].find((e) => e.id === page);
   // Each page opens at the top, and the list shows where you are.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on purpose whenever the page changes
@@ -182,20 +184,20 @@ function Missing() {
 
 function Record({ entry, links }: { entry: Entry; links: Links }) {
   const lang = useLang();
-  const [loaded, setLoaded] = useState<{ id: string; hu: boolean; text: string | null } | null>(null);
-  const loadHu = lang === 'hu' ? RECORDS_HU[`../../../docs/show/hu/${entry.id}.md`] : undefined;
-  const hu = !!loadHu;
+  const [loaded, setLoaded] = useState<{ id: string; it: boolean; text: string | null } | null>(null);
+  const loadIt = lang === 'it' ? RECORDS_IT[`../../../docs/show/it/${entry.id}.md`] : undefined;
+  const it = !!loadIt;
   useEffect(() => {
     let live = true;
-    const load = loadHu ?? RECORDS[`../../../docs/show/${entry.id}.md`];
-    const done = (text: string | null) => live && setLoaded({ id: entry.id, hu, text });
+    const load = loadIt ?? RECORDS[`../../../docs/show/${entry.id}.md`];
+    const done = (text: string | null) => live && setLoaded({ id: entry.id, it, text });
     if (load) load().then(done, () => done(null));
     else done(null);
     return () => {
       live = false;
     };
-  }, [entry.id, loadHu, hu]);
-  const ready = loaded?.id === entry.id && loaded.hu === hu;
+  }, [entry.id, loadIt, it]);
+  const ready = loaded?.id === entry.id && loaded.it === it;
   const page = ready && loaded.text ? splitTitle(loaded.text) : null;
   const ours = links.playable(entry.id);
   return (
@@ -210,7 +212,7 @@ function Record({ entry, links }: { entry: Entry; links: Links }) {
           {t('Play our version')}
         </button>
       )}
-      {!hu && <p className="muted small">{t('The records are in English.')}</p>}
+      {!it && <p className="muted small">{t('The records are in English.')}</p>}
       <div className="md">
         {!ready && <p className="muted">{t('Loading…')}</p>}
         {ready && !page && <p className="muted">{t('This page could not be loaded.')}</p>}

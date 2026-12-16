@@ -8,10 +8,7 @@ The page is for **both desktop and phone**: a desktop browser with mouse and key
 phone held in one hand. Every action works by click/touch; the keyboard adds shortcuts (never the only
 way), and hover only adds highlights.
 
-**The repo is English** (docs, code, commits); **the page is English and Hungarian** (an EN / HU
-switch; `apps/web/src/i18n.ts`, translations in `apps/web/src/locales/hu/`). The game names stay
-the show's English names in both.
-Chat with the user in Hungarian.
+The page defaults to Italian, with English available. Game names are localized.
 
 ## Source documents
 
@@ -20,7 +17,7 @@ Chat with the user in Hungarian.
 - `docs/games/<game-id>.md`: one rules page per game; the page is the spec, write it first.
 - `docs/show/<id>.md`: how each game went on the show (60 games, 3 seasons), shown on the page under
   Rules (every one of the 60 games has a version here).
-  `docs/show/hu/<id>.md` is its Hungarian version (same links); change both together.
+  `docs/show/it/<id>.md` is its Italian version (same links); change both together.
 - `docs/dev.md`: dev tools (tunnel, pre-commit, Biome, agents).
 
 When a rule or number changes, change it in the docs first, then the code.
@@ -44,8 +41,8 @@ apps/web/src/
   App.tsx               landing (hero, How it works, catalogue with filters), game view, result panel
   Emblem.tsx            the Observer (the user's art in assets/: hood.webp, face.webp), the peeking face, the SVG crown mark
   GameIcon.tsx          each game's neon icon (the user's art, assets/icons/<game-id>.webp)
-  TopBar.tsx            the top bar of the picker and the Rules view (brand, links, Rules, EN / HU)
-  Rules.tsx, Markdown.tsx, route.ts   the Rules view (#/rules/<id>): docs/show/<id>.md (hu/ in Hungarian) read on the page, with a search; Rules.css
+  TopBar.tsx            the top bar of the picker and the Rules view (brand, links, Rules, IT / EN)
+  Rules.tsx, Markdown.tsx, route.ts   the Rules view (#/rules/<id>): docs/show/<id>.md (it/ in Italian) read on the page, with a search; Rules.css
   Search.tsx, Filters.tsx   the search field and the filters (Filter, matches, dropdowns, category chips), shared by the picker and the Rules list
   styles.css            theme tokens (:root) and shared styles; see "Visual identity" in docs/design.md
   games/registry.tsx    game id → screen component (every game is already listed)
@@ -137,9 +134,9 @@ A game lives in its own files; a change to one game touches only these:
    `apps/web/src/games/<PascalName>.css`, imported by the screen, class names prefixed with the id.
    Every visible English string goes through `t()` (`apps/web/src/i18n.ts`), and so does every
    line the rules write that the screen shows (logs, labels).
-4. Hungarian: `apps/web/src/locales/hu/<id>.ts` (the Hungarian name and short, the screen's strings,
-   patterns for the rules' lines and moments) and `apps/web/src/locales/hu/howto/<id>.md` (the How
-   to play in Hungarian). A rule change in `docs/games/<id>.md` changes the Hungarian page too.
+4. Italian: `apps/web/src/locales/it/<id>.json` (the Italian name and short, the screen's strings,
+   patterns for the rules' lines and moments) and `apps/web/src/locales/it/howto/<id>.md` (the How
+   to play in Italian). A rule change in `docs/games/<id>.md` changes the Italian page too.
 5. `bun run test`, `bun run typecheck`, `bun run lint`; play it in the preview,
    in both languages.
 

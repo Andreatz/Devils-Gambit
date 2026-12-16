@@ -1,0 +1,38 @@
+{
+  "name": "Tre dadi",
+  "short": "Prevedi la posizione della tua combinazione in classifica.",
+  "strings": {
+    "nothing": "nulla",
+    "pair": "coppia",
+    "straight": "scala",
+    "triple": "tris",
+    "1st": "1º",
+    "2nd": "2º",
+    "3rd": "3º",
+    "4th": "4º",
+    "5th": "5º",
+    "6th": "6º",
+    "unknown die": "dado sconosciuto",
+    "die {n}": "dado {n}",
+    "Keep your secret die, or reroll it once?": "Tieni il dado segreto o lo ritiri una volta?",
+    "You predict {rank}. Waiting…": "Prevedi il {rank} posto. Attendi…",
+    "Where will your hand rank?": "Come si classificherà la tua mano?",
+    "Your hand: {kind}, ranked {rank} (you said {said}): +{points}.": "Hai fatto {kind}, {rank} posto (previsione {said}) · +{points}.",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "said {rank}": "prevede {rank}",
+    "rerolled": "ritirato",
+    "ready": "pronto",
+    "thinking…": "sta pensando…",
+    "Triple › straight › pair › nothing; then the higher sum.": "Tris › scala › coppia › nulla. Poi conta la somma maggiore.",
+    "open": "visibile",
+    "secret": "segreto",
+    "blind": "coperto",
+    "Keep": "Tieni",
+    "Reroll secret": "Ritira il segreto",
+    "K keep · R reroll · 1–{n} predict your rank.": "K tieni · R ritira · 1–{n} prevedi la posizione."
+  },
+  "patterns": [
+    ["Triple (\\d)s, rank (\\d+) called", "Tris di $1, previsto il posto $2"],
+    ["(\\d+) exact rank calls in a row", "$1 previsioni esatte di fila"]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Torre di parole",
+  "short": "Usa tutte le lettere con la squadra formando parole della categoria indicata.",
+  "strings": {
+    "You": "Tu",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Topic": "Categoria",
+    "building…": "compone…",
+    "waiting": "in attesa",
+    "No blocks left.": "Lettere esaurite.",
+    "Your word: use every block left ({n}).": "Usa tutte le lettere rimaste ({n}).",
+    "Your word: one {topic} word from the blocks.": "Componi una parola della categoria «{topic}».",
+    "{name} is building…": "{name} sta componendo…",
+    "tap blocks": "tocca le lettere",
+    "Clear": "Azzera",
+    "Build": "Componi",
+    "Take back the word before (−30)": "Annulla la parola precedente (−30)",
+    "Keys: type letters, Backspace undoes, Enter builds.": "Digita le lettere, Backspace annulla, Invio compone.",
+    "Animals": "Animali",
+    "Fruits": "Frutta",
+    "Colours": "Colori",
+    "Body": "Corpo",
+    "Kitchen": "Cucina",
+    "Weather": "Meteo",
+    "Not enough blocks for that word": "Non hai abbastanza lettere per questa parola",
+    "The last word must use every block left": "L’ultima parola deve usare tutte le lettere rimaste",
+    "Nothing to take back": "Nessuna parola da annullare"
+  },
+  "patterns": [
+    ["([A-Z]+) is not on our (.+) list", "La parola $1 non è nell’elenco della categoria"],
+    ["([A-Z]+) is already built", "Hai già composto $1"],
+    ["Seven letters in one word: ([A-Z]+)", "Sette lettere in una parola · $1"]
+  ]
+}

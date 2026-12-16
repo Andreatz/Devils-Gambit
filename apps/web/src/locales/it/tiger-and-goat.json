@@ -1,0 +1,26 @@
+{
+  "name": "Bagh Chal · Tigri e capre",
+  "short": "Supera l’avversario su due tavolieri, con le tigri sul primo e le capre sul secondo.",
+  "strings": {
+    "tigers": "tigri",
+    "goats": "capre",
+    "You won ({side})": "Hai vinto ({side})",
+    "{name} won ({side})": "Vince {name} ({side})",
+    "Ended: turn limit": "Limite di turni raggiunto",
+    "Your move ({side})": "Tocca a te ({side})",
+    "Waiting for the next step": "In attesa del prossimo passo",
+    "{name} is moving": "{name} sta muovendo",
+    "Step {n} · {name} {score}": "Passo {n} · {name} {score}",
+    "Board {name}": "Tavoliere {name}",
+    "Board {name} · you are {side}": "Tavoliere {name} · giochi con le {side}",
+    "Captured {captured}/5 · goats in hand {hand} · turn {turns}/{max} · {points} pts": "Catture {captured}/5 · capre in mano {hand} · turno {turns}/{max} · {points} punti",
+    "Tigers: slide along a line, or jump over a goat to capture it. Five captures win.": "Tigri · Muoviti lungo le linee o salta una capra per catturarla. Vinci con cinque catture.",
+    "Goats: place all 20, then slide. Trap every tiger to win; never leave a goat open to a jump.": "Capre · Posale tutte e 20, poi muovile. Blocca ogni tigre ed evita di offrire salti.",
+    "Click a piece, then where it goes. V switches boards, Esc cancels.": "Scegli un pezzo e la destinazione. V cambia tavoliere, Esc annulla."
+  },
+  "patterns": [
+    ["Every tiger trapped: board ([AB]) won", "Tigri bloccate, vittoria sul tavoliere $1"],
+    ["Board ([AB]) won: fifth goat taken after all 20 placed", "Vittoria sul tavoliere $1, quinta cattura dopo la posa di tutte le capre"],
+    ["Board ([AB]) held for all (\\d+) turns", "Resistenza sul tavoliere $1 per $2 turni"]
+  ]
+}

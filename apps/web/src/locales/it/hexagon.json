@@ -1,0 +1,18 @@
+{
+  "name": "Esagono",
+  "short": "Ricorda i numeri e trova tre caselle in linea che diano la somma richiesta.",
+  "strings": {
+    "Memorise!": "Memorizza!",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Hexagon board": "Griglia esagonale",
+    "Target:": "Obiettivo",
+    "Ready": "Pronto",
+    "Submit": "Invia",
+    "Three neighbouring cells in a straight line that add up to the target.": "Tre caselle adiacenti in linea retta con la somma richiesta.",
+    "Last round:": "Ultimo round",
+    "right, +{n}": "esatto, +{n}",
+    "the answer: {answer}": "soluzione · {answer}",
+    "Keys: letters A–S pick cells, Enter submits.": "A–S per le caselle, Invio per confermare.",
+    "All five lines from memory": "Cinque linee a memoria"
+  }
+}

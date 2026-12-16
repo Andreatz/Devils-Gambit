@@ -1,0 +1,30 @@
+{
+  "name": "Più alto o più basso",
+  "short": "Prevedi la carta avversaria e finisci con più gettoni.",
+  "strings": {
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Dealer": "Banco",
+    "{name}'s cards left": "Carte rimaste a {name}",
+    "Last round (dealer {n}): {name} played": "Ultimo round (banco {n}) · {name} ha giocato",
+    ", your bet": ", hai puntato su",
+    "you played": "hai giocato",
+    ", {name} bet": ", {name} ha puntato su",
+    "Waiting for {name}…": "In attesa di {name}…",
+    "Your card": "La tua carta",
+    "{name} has chosen": "{name} ha scelto",
+    "{name}'s card compared with {n}": "Carta di {name} rispetto a {n}",
+    "Smaller": "Più bassa",
+    "Equal ×2": "Uguale ×2",
+    "Bigger": "Più alta",
+    "Stake": "Puntata",
+    "{n} chip": "{n} gettone",
+    "{n} chips": "{n} gettoni",
+    "Play": "Gioca",
+    "Keys: 1–9 card, S / E / B bet, ↑ ↓ stake, Enter plays.": "1–9 per la carta, S/E/B per la previsione, ↑ ↓ per la puntata, Invio per giocare."
+  },
+  "patterns": [
+    ["Called (\\{[a-z0-9-]+\\})'s (\\d+) exactly \\(\\+(\\d+)\\)", "Carta di $1 indovinata esattamente · $2 (+$3)"],
+    ["Six-chip swing against (\\{[a-z0-9-]+\\})", "Scarto di sei gettoni contro $1"],
+    ["Lead stolen in the last round \\((\\d+)–(\\d+)\\)", "Sorpasso all’ultimo round ($1–$2)"]
+  ]
+}

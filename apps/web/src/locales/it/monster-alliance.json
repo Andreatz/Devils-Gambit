@@ -1,0 +1,128 @@
+{
+  "name": "Mostri di Halloween",
+  "short": "Stringi alleanze e guadagna ricompense sconfiggendo sei mostri.",
+  "strings": {
+    "Bid for a weapon": "Asta per una carta arma",
+    "Form alliances": "Forma alleanze",
+    "Attack!": "Attacca!",
+    "Monster {n} of {total}": "Mostro {n} di {total}",
+    "Monster": "Mostro",
+    "Strength": "Forza",
+    "Reward": "Ricompensa",
+    "Extra weapon for auction:": "Arma extra all’asta",
+    "with": "con",
+    "{points} pts · {cards} cards": "{points} punti · {cards} carte",
+    "Last attack": "Ultimo attacco",
+    "power {n}": "potenza {n}",
+    "Bid points for the extra weapon (you have {n}).": "Offri punti per l’arma extra. Ne hai {n}.",
+    "Pick up to two partners. An alliance forms only if they pick you too.": "Scegli fino a due alleati. L’accordo richiede una scelta reciproca.",
+    "{n} cards": "{n} carte",
+    "Ask them": "Invita",
+    "Fight alone": "Combatti da solo",
+    "Keys: 1–7 pick players, Enter confirms.": "1–7 per scegliere, Invio per confermare.",
+    "Your alliance: {names}.": "La tua alleanza · {names}.",
+    "You fight alone.": "Combatti da solo.",
+    "The monster's strength is {n}.": "Il mostro ha forza {n}.",
+    "Attack with {n}": "Attacca con {n}",
+    "Hold back": "Passa",
+    "Keys: 1–9 pick cards, Enter attacks.": "1–9 per le carte, Invio per attaccare.",
+    "Your weapons:": "Le tue armi",
+    "A monster approaches. Bid for the extra weapon.": "Arriva un mostro. Fai un’offerta per l’arma extra.",
+    "Nobody wins the extra weapon.": "Nessuno vince l’arma extra.",
+    "No alliances: everyone fights alone.": "Nessuna alleanza. Ognuno combatte da solo.",
+    "Gloomtusk": "Zanna Cupa",
+    "Rustjaw": "Fauci di Ruggine",
+    "Mirebeast": "Bestia della Palude",
+    "Thornback": "Dorso Spinoso",
+    "Hollow King": "Re Vuoto",
+    "Ashwing": "Ala di Cenere",
+    "Sludgemaw": "Gola di Fango",
+    "Ironhide": "Pelle di Ferro"
+  },
+  "patterns": [
+    [
+      "Gloomtusk \\(strength (\\d+)\\) is beaten by (.+) and (.+) with power (\\d+)\\.",
+      "Zanna Cupa (forza $1) sconfitto da $2 e $3 con potenza $4."
+    ],
+    ["Gloomtusk \\(strength (\\d+)\\) is beaten by (.+) with power (\\d+)\\.", "Zanna Cupa (forza $1) sconfitto da $2 con potenza $3."],
+    ["Nobody beats Gloomtusk \\(strength (\\d+)\\)\\.", "Nessuno sconfigge Zanna Cupa (forza $1)."],
+    ["Beat Gloomtusk alone: all (\\d+) points", "Vittoria in solitaria su Zanna Cupa, tutti i $1 punti"],
+    ["Beat Gloomtusk, strength (\\d+), with (\\{[a-z0-9-]+\\}) and (\\{[a-z0-9-]+\\})", "Vittoria su Zanna Cupa, forza $1, con $2 e $3"],
+    ["Beat Gloomtusk, strength (\\d+), with (\\{[a-z0-9-]+\\})", "Vittoria su Zanna Cupa, forza $1, con $2"],
+    [
+      "Rustjaw \\(strength (\\d+)\\) is beaten by (.+) and (.+) with power (\\d+)\\.",
+      "Fauci di Ruggine (forza $1) sconfitto da $2 e $3 con potenza $4."
+    ],
+    ["Rustjaw \\(strength (\\d+)\\) is beaten by (.+) with power (\\d+)\\.", "Fauci di Ruggine (forza $1) sconfitto da $2 con potenza $3."],
+    ["Nobody beats Rustjaw \\(strength (\\d+)\\)\\.", "Nessuno sconfigge Fauci di Ruggine (forza $1)."],
+    ["Beat Rustjaw alone: all (\\d+) points", "Vittoria in solitaria su Fauci di Ruggine, tutti i $1 punti"],
+    [
+      "Beat Rustjaw, strength (\\d+), with (\\{[a-z0-9-]+\\}) and (\\{[a-z0-9-]+\\})",
+      "Vittoria su Fauci di Ruggine, forza $1, con $2 e $3"
+    ],
+    ["Beat Rustjaw, strength (\\d+), with (\\{[a-z0-9-]+\\})", "Vittoria su Fauci di Ruggine, forza $1, con $2"],
+    [
+      "Mirebeast \\(strength (\\d+)\\) is beaten by (.+) and (.+) with power (\\d+)\\.",
+      "Bestia della Palude (forza $1) sconfitto da $2 e $3 con potenza $4."
+    ],
+    [
+      "Mirebeast \\(strength (\\d+)\\) is beaten by (.+) with power (\\d+)\\.",
+      "Bestia della Palude (forza $1) sconfitto da $2 con potenza $3."
+    ],
+    ["Nobody beats Mirebeast \\(strength (\\d+)\\)\\.", "Nessuno sconfigge Bestia della Palude (forza $1)."],
+    ["Beat Mirebeast alone: all (\\d+) points", "Vittoria in solitaria su Bestia della Palude, tutti i $1 punti"],
+    [
+      "Beat Mirebeast, strength (\\d+), with (\\{[a-z0-9-]+\\}) and (\\{[a-z0-9-]+\\})",
+      "Vittoria su Bestia della Palude, forza $1, con $2 e $3"
+    ],
+    ["Beat Mirebeast, strength (\\d+), with (\\{[a-z0-9-]+\\})", "Vittoria su Bestia della Palude, forza $1, con $2"],
+    [
+      "Thornback \\(strength (\\d+)\\) is beaten by (.+) and (.+) with power (\\d+)\\.",
+      "Dorso Spinoso (forza $1) sconfitto da $2 e $3 con potenza $4."
+    ],
+    ["Thornback \\(strength (\\d+)\\) is beaten by (.+) with power (\\d+)\\.", "Dorso Spinoso (forza $1) sconfitto da $2 con potenza $3."],
+    ["Nobody beats Thornback \\(strength (\\d+)\\)\\.", "Nessuno sconfigge Dorso Spinoso (forza $1)."],
+    ["Beat Thornback alone: all (\\d+) points", "Vittoria in solitaria su Dorso Spinoso, tutti i $1 punti"],
+    ["Beat Thornback, strength (\\d+), with (\\{[a-z0-9-]+\\}) and (\\{[a-z0-9-]+\\})", "Vittoria su Dorso Spinoso, forza $1, con $2 e $3"],
+    ["Beat Thornback, strength (\\d+), with (\\{[a-z0-9-]+\\})", "Vittoria su Dorso Spinoso, forza $1, con $2"],
+    [
+      "Hollow King \\(strength (\\d+)\\) is beaten by (.+) and (.+) with power (\\d+)\\.",
+      "Re Vuoto (forza $1) sconfitto da $2 e $3 con potenza $4."
+    ],
+    ["Hollow King \\(strength (\\d+)\\) is beaten by (.+) with power (\\d+)\\.", "Re Vuoto (forza $1) sconfitto da $2 con potenza $3."],
+    ["Nobody beats Hollow King \\(strength (\\d+)\\)\\.", "Nessuno sconfigge Re Vuoto (forza $1)."],
+    ["Beat Hollow King alone: all (\\d+) points", "Vittoria in solitaria su Re Vuoto, tutti i $1 punti"],
+    ["Beat Hollow King, strength (\\d+), with (\\{[a-z0-9-]+\\}) and (\\{[a-z0-9-]+\\})", "Vittoria su Re Vuoto, forza $1, con $2 e $3"],
+    ["Beat Hollow King, strength (\\d+), with (\\{[a-z0-9-]+\\})", "Vittoria su Re Vuoto, forza $1, con $2"],
+    [
+      "Ashwing \\(strength (\\d+)\\) is beaten by (.+) and (.+) with power (\\d+)\\.",
+      "Ala di Cenere (forza $1) sconfitto da $2 e $3 con potenza $4."
+    ],
+    ["Ashwing \\(strength (\\d+)\\) is beaten by (.+) with power (\\d+)\\.", "Ala di Cenere (forza $1) sconfitto da $2 con potenza $3."],
+    ["Nobody beats Ashwing \\(strength (\\d+)\\)\\.", "Nessuno sconfigge Ala di Cenere (forza $1)."],
+    ["Beat Ashwing alone: all (\\d+) points", "Vittoria in solitaria su Ala di Cenere, tutti i $1 punti"],
+    ["Beat Ashwing, strength (\\d+), with (\\{[a-z0-9-]+\\}) and (\\{[a-z0-9-]+\\})", "Vittoria su Ala di Cenere, forza $1, con $2 e $3"],
+    ["Beat Ashwing, strength (\\d+), with (\\{[a-z0-9-]+\\})", "Vittoria su Ala di Cenere, forza $1, con $2"],
+    [
+      "Sludgemaw \\(strength (\\d+)\\) is beaten by (.+) and (.+) with power (\\d+)\\.",
+      "Gola di Fango (forza $1) sconfitto da $2 e $3 con potenza $4."
+    ],
+    ["Sludgemaw \\(strength (\\d+)\\) is beaten by (.+) with power (\\d+)\\.", "Gola di Fango (forza $1) sconfitto da $2 con potenza $3."],
+    ["Nobody beats Sludgemaw \\(strength (\\d+)\\)\\.", "Nessuno sconfigge Gola di Fango (forza $1)."],
+    ["Beat Sludgemaw alone: all (\\d+) points", "Vittoria in solitaria su Gola di Fango, tutti i $1 punti"],
+    ["Beat Sludgemaw, strength (\\d+), with (\\{[a-z0-9-]+\\}) and (\\{[a-z0-9-]+\\})", "Vittoria su Gola di Fango, forza $1, con $2 e $3"],
+    ["Beat Sludgemaw, strength (\\d+), with (\\{[a-z0-9-]+\\})", "Vittoria su Gola di Fango, forza $1, con $2"],
+    [
+      "Ironhide \\(strength (\\d+)\\) is beaten by (.+) and (.+) with power (\\d+)\\.",
+      "Pelle di Ferro (forza $1) sconfitto da $2 e $3 con potenza $4."
+    ],
+    ["Ironhide \\(strength (\\d+)\\) is beaten by (.+) with power (\\d+)\\.", "Pelle di Ferro (forza $1) sconfitto da $2 con potenza $3."],
+    ["Nobody beats Ironhide \\(strength (\\d+)\\)\\.", "Nessuno sconfigge Pelle di Ferro (forza $1)."],
+    ["Beat Ironhide alone: all (\\d+) points", "Vittoria in solitaria su Pelle di Ferro, tutti i $1 punti"],
+    ["Beat Ironhide, strength (\\d+), with (\\{[a-z0-9-]+\\}) and (\\{[a-z0-9-]+\\})", "Vittoria su Pelle di Ferro, forza $1, con $2 e $3"],
+    ["Beat Ironhide, strength (\\d+), with (\\{[a-z0-9-]+\\})", "Vittoria su Pelle di Ferro, forza $1, con $2"],
+    ["Bids: (.+)\\.", "Offerte · $1."],
+    ["(\\S+) wins the (\\d+)-strength weapon for (\\d+) points\\.", "$1 vince l’arma di forza $2 per $3 punti."],
+    ["Alliances: (.+)\\.", "Alleanze · $1."]
+  ]
+}

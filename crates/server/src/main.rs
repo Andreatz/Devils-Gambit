@@ -47,6 +47,8 @@ enum Incoming {
     Start {
         #[serde(rename = "gameId")]
         game_id: String,
+        #[serde(default)]
+        language: String,
     },
     Move {
         #[serde(rename = "move")]
@@ -79,7 +81,7 @@ impl Table {
             Err(e) => return vec![error(format!("Bad message: {e}"))],
         };
         match msg {
-            Incoming::Start { game_id } => match wp_rules::new_table(&game_id, seed) {
+            Incoming::Start { game_id, language } => match wp_rules::new_table_localized(&game_id, seed, &language) {
                 Ok(session) => {
                     self.game = Some((game_id, session));
                     self.paused = false;

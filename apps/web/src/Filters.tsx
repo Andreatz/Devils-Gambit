@@ -4,7 +4,7 @@
 import { type CSSProperties } from 'react';
 import { seasonOf, stageOf } from './aired';
 import { Dropdown } from './Dropdown';
-import { gameShort, huName, t } from './i18n';
+import { gameShort, localizedName, t } from './i18n';
 import type { GameInfo } from './types';
 
 export const KINDS: [string, string][] = [
@@ -40,7 +40,7 @@ export function matches(g: GameInfo, f: Filter): boolean {
   const solo = g.maxPlayers === 1;
   const words = f.query.toLowerCase().split(/\s+/).filter(Boolean);
   const text =
-    `${g.name} ${huName(g.id) ?? ''} ${gameShort(g.id, g.short)} ${g.tags.map((c) => t(CATEGORY_NAME[c] ?? '')).join(' ')}`.toLowerCase();
+    `${g.name} ${localizedName(g.id) ?? ''} ${gameShort(g.id, g.short)} ${g.tags.map((c) => t(CATEGORY_NAME[c] ?? '')).join(' ')}`.toLowerCase();
   return (
     (f.tag === 'all' || g.tags.includes(f.tag)) &&
     (f.level === 'all' || g.difficulty === f.level) &&

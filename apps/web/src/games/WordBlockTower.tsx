@@ -82,7 +82,7 @@ export default function WordBlockTower({ view: raw }: ScreenProps) {
         <div className="card wbt-stage">
           <div className="wbt-topic">
             <span className="label">{t('Topic')}</span>
-            <strong>{view.topic}</strong>
+            <strong>{t(view.topic)}</strong>
           </div>
           <ol className="list wbt-tower">
             {view.order.map((seat) => {
@@ -117,7 +117,7 @@ export default function WordBlockTower({ view: raw }: ScreenProps) {
             {view.yourTurn
               ? view.lastWord
                 ? t('Your word: use every block left ({n}).', { n: free.length })
-                : t('Your word: one {topic} word from the blocks.', { topic: view.topic.toLowerCase() })
+                : t('Your word: one {topic} word from the blocks.', { topic: t(view.topic).toLowerCase() })
               : t('{name} is building…', { name: who(view.turn ?? 0) })}
           </p>
           <div className="wbt-word">{word ? <Tiles word={word} /> : <span className="muted">{t('tap blocks')}</span>}</div>
@@ -142,7 +142,7 @@ export default function WordBlockTower({ view: raw }: ScreenProps) {
               {view.results.map((r) => (
                 <li key={r.topic}>
                   <span>
-                    {r.topic}: <span className="muted small">{r.words.filter(Boolean).join(', ')}</span>
+                    {t(r.topic)}: <span className="muted small">{r.words.filter(Boolean).join(', ')}</span>
                   </span>
                   <span className="score">+{r.points}</span>
                 </li>

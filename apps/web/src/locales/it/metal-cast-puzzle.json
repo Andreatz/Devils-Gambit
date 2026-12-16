@@ -1,0 +1,26 @@
+{
+  "name": "Anelli di metallo",
+  "short": "Sfila tutti gli anelli con meno mosse possibile.",
+  "strings": {
+    "Level {n} of {total} · {rings} rings": "Livello {n} di {total} · {rings} anelli",
+    "Rings on a metal loop": "Anelli su un supporto metallico",
+    "Ring {n} on": "Anello {n} inserito",
+    "Ring {n} off": "Anello {n} sfilato",
+    "Ring 1 always slides. Any other ring slides only when the ring just below it is": "L’anello 1 si muove sempre. Gli altri si muovono solo se quello subito sotto è",
+    "on": "inserito",
+    "and every ring below that one is": "e tutti quelli precedenti sono",
+    "off": "sfilati",
+    "Take every ring off.": "Sfila tutti gli anelli.",
+    "{n} ring on": "{n} anello inserito",
+    "{n} rings on": "{n} anelli inseriti",
+    "{n} move": "{n} mossa",
+    "{n} moves": "{n} mosse",
+    "best possible {n}": "minimo {n}",
+    "Give up": "Rinuncia",
+    "Reset level": "Ripristina livello",
+    "Keys: 1–{n} slide that ring, Backspace resets.": "1–{n} per muovere un anello, Backspace per ripristinare."
+  },
+  "patterns": [
+    ["(\\d+) rings off in (\\d+) moves, the fewest possible", "$1 anelli sfilati in $2 mosse, il minimo possibile"]
+  ]
+}

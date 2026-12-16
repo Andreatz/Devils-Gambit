@@ -10,12 +10,12 @@ import { t, useLang } from './i18n';
 
 // Loaded when the How to play opens (each page is its own small chunk), not with the page.
 const PAGES = import.meta.glob<string>('../../../docs/games/*.md', { query: '?raw', import: 'default' });
-const PAGES_HU = import.meta.glob<string>('./locales/hu/howto/*.md', { query: '?raw', import: 'default' });
+const PAGES_IT = import.meta.glob<string>('./locales/it/howto/*.md', { query: '?raw', import: 'default' });
 
-/** The How to play section: in Hungarian the game's own Hungarian page (the whole file), else the English one. */
+/** The How to play section: in Italian the game's own Italian page (the whole file), else the English one. */
 async function loadSection(id: string, lang: string): Promise<string> {
-  const hu = lang === 'hu' ? PAGES_HU[`./locales/hu/howto/${id}.md`] : undefined;
-  if (hu) return hu();
+  const it = lang === 'it' ? PAGES_IT[`./locales/it/howto/${id}.md`] : undefined;
+  if (it) return it();
   const md = (await PAGES[`../../../docs/games/${id}.md`]?.()) ?? '';
   return md.split(/^## How to play\s*$/m)[1]?.split(/^## /m)[0] ?? '';
 }
@@ -50,7 +50,7 @@ function inline(text: string): ReactNode[] {
   return text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={part}>{part}</strong> : part));
 }
 
-const GOAL = /^\*\*(?:Goal|Cél):\*\*\s*/;
+const GOAL = /^\*\*(?:Goal:|Obiettivo)\*\*\s*/;
 const TYPE_MS = 22;
 
 /**
@@ -161,7 +161,7 @@ function HowToPanel({ id, name, onClose, section }: HowToProps & { section: stri
       <header className="tx-bar">
         <span className="tx-live">{t('Live')}</span>
         <span className="label">{t('From the Observer')}</span>
-        <span className="tx-channel">CH 08</span>
+        <span className="tx-channel">{t('CH 08')}</span>
       </header>
       {/* The monitor sits in the top-left corner; the text flows around it, to its right and below. */}
       <div className="tx-body">

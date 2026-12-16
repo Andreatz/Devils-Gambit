@@ -65,6 +65,16 @@ pub const TOPICS: [(&str, &[&str]); 6] = [
     ),
 ];
 
+// The same topic indices drive generation, validation and the bot solver in both languages.
+const IT_WORDS: [&[&str]; TOPICS.len()] = [
+    &["APE", "OCA", "BOA", "GRU", "NUTRIA", "TOPO", "CANE", "GATTO", "ORSO", "CAPRA", "LUPO", "LEONE", "BUE", "ASINO", "RANA", "CORVO", "TIGRE", "ZEBRA", "AQUILA", "TONNO", "MERLO", "VOLPE", "RICCIO", "FALCO", "GUFO", "COZZA", "PANDA", "BALENA", "PECORA", "CAVALLO", "FORMICA"],
+    &["UVA", "FICO", "PERA", "MELA", "KIWI", "NOCE", "LIME", "MORA", "SUSINA", "PESCA", "MANGO", "LIMONE", "PAPAYA", "MELONE", "BANANA", "ARANCIA", "CACAO", "ANANAS", "CACO", "COCCO", "PRUGNA", "DATTERO", "LAMPONE"],
+    &["BLU", "ORO", "ROSA", "NERO", "RAME", "GRIGIO", "ROSSO", "VERDE", "GIALLO", "BIANCO", "BRUNO", "LILLA", "CIANO", "VIOLA", "BEIGE", "OCRA", "CREMA", "AVORIO", "AZZURRO", "AMBRA", "INDACO", "PESCA", "SALMONE", "RUBINO"],
+    &["DITO", "NASO", "MANO", "PIEDE", "DENTE", "CAPO", "OSSO", "PELLE", "OCCHIO", "CUORE", "GAMBA", "ANCA", "VISO", "BOCCA", "MENTO", "COLLO", "POLSO", "GOLA", "UNGHIA", "FEGATO", "LINGUA", "TESTA", "BRACCIO", "LABBRO", "COSTA"],
+    &["CHEF", "WOK", "TEGLIA", "TAZZA", "PIATTO", "FORNO", "PANE", "SALE", "PEPE", "OLIO", "ACQUA", "MOKA", "UOVO", "RISO", "TAZZINA", "TEGAME", "MESTOLO", "BROCCA", "PENTOLA", "PADELLA", "FRIGO", "PASTA", "SUGO", "LAMA", "VETRO", "CUOCO"],
+    &["SOLE", "ARIA", "NEVE", "GELO", "VENTO", "CALDO", "FREDDO", "NUBE", "TUONO", "PIOGGIA", "FULMINE", "NEBBIA", "BREZZA", "RUGIADA", "CIELO", "TIFONE", "CLIMA", "METEO", "AFA", "LAMPO", "BRINA", "BORA", "RAFFICA"],
+];
+
 type Letters = [u8; 26];
 
 fn letters(word: &str) -> Letters {
@@ -132,6 +142,7 @@ pub struct RoundResult {
 pub struct State {
     pub players: Vec<String>,
     pub topics: Vec<usize>,
+    italian: bool,
     pub round: usize,
     /// The secret words the pile was made from.
     pub targets: Vec<String>,
@@ -182,7 +193,8 @@ impl State {
     }
 
     pub fn list(&self) -> &'static [&'static str] {
-        TOPICS[self.topics[self.round.min(ROUNDS - 1)]].1
+        let topic = self.topics[self.round.min(ROUNDS - 1)];
+        if self.italian { IT_WORDS[topic] } else { TOPICS[topic].1 }
     }
 
     pub fn turn(&self) -> Option<usize> {
@@ -322,9 +334,11 @@ impl State {
     }
 }
 
-pub struct WordBlockTower;
+pub struct Tower<const IT: bool>;
+pub type WordBlockTower = Tower<false>;
+pub type ItalianTower = Tower<true>;
 
-impl Game for WordBlockTower {
+impl<const IT: bool> Game for Tower<IT> {
     type State = State;
     type Move = Move;
     type View = View;
@@ -353,6 +367,7 @@ impl Game for WordBlockTower {
         let mut s = State {
             players: players.to_vec(),
             topics,
+            italian: IT,
             round: 0,
             targets: Vec::new(),
             blocks: Vec::new(),
@@ -442,6 +457,19 @@ mod tests {
 
     fn team(n: usize) -> Vec<String> {
         (1..=n).map(|i| format!("p{i}")).collect()
+    }
+
+    #[test]
+    fn italian_games_are_solvable() {
+        for words in IT_WORDS {
+            for word in words {
+                assert!((3..=7).contains(&word.len()) && word.bytes().all(|b| b.is_ascii_uppercase()));
+                assert_eq!(words.iter().filter(|w| *w == word).count(), 1);
+            }
+        }
+        for seats in 1..=4 {
+            bot_games_with::<ItalianTower>(100, seats, 3000);
+        }
     }
 
     #[test]

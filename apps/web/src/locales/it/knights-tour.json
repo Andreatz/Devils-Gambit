@@ -1,0 +1,16 @@
+{
+  "name": "Il giro del cavallo",
+  "short": "Visita ogni casella una sola volta con il cavallo.",
+  "strings": {
+    "knight": "cavallo",
+    "Board {n} of {total}": "Scacchiera {n} di {total}",
+    "Put the knight on any square.": "Posiziona il cavallo dove vuoi.",
+    "{n} / {total} squares": "{n} / {total} caselle",
+    "Stuck: no free jump.": "Nessun salto disponibile.",
+    "Restart this board": "Ricomincia la scacchiera"
+  },
+  "patterns": [
+    ["Three tours, not one restart, (\\d+) s left", "Tre giri senza ricominciare, restano $1 s"],
+    ["All three tours done, (\\d+) s to spare", "Tre giri completati con $1 s di anticipo"]
+  ]
+}

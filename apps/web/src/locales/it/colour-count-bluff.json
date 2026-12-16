@@ -1,0 +1,57 @@
+{
+  "name": "Dubita e punta",
+  "short": "Smaschera i bluff sui colori e conserva le tue vite più a lungo degli altri.",
+  "strings": {
+    "life": "vita",
+    "Game over.": "Fine partita.",
+    "Your turn: raise the bet or call it.": "Rilancia o contesta.",
+    "You open: make the first bet.": "Apri tu. Fai la prima puntata.",
+    "{name} is thinking…": "{name} sta pensando…",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "{n} lives": "{n} vite",
+    "{n} cards": "{n} carte",
+    "{name} bets at least": "{name} dichiara almeno",
+    "No bet yet this round": "Nessuna puntata in questo round",
+    "{n} cards on the table": "{n} carte sul tavolo",
+    "Your cards": "Le tue carte",
+    "Bet {n} {colour}": "Punta {n} {colour}",
+    "Call": "Contesta",
+    "Round {n}: {count} {colour} bet, {actual} there": "Round {n} · dichiarate {count} {colour}, effettive {actual}",
+    "Keys: R/B/G/Y colour, + / − count, Enter bets, C calls.": "R/B/G/Y per il colore, +/− per il numero, Invio per puntare, C per contestare.",
+    "red": "rosse",
+    "blue": "blu",
+    "green": "verdi",
+    "yellow": "gialle"
+  },
+  "patterns": [
+    ["([a-z0-9-]+) bets (\\d+) red\\.", "$1 punta su $2 rosse."],
+    [
+      "([a-z0-9-]+) calls: (\\d+) red on the table\\. ([a-z0-9-]+) loses a life\\.",
+      "$1 contesta. Sul tavolo ci sono $2 rosse. $3 perde una vita."
+    ],
+    ["Exactly (\\d+) red: (\\{[a-z0-9-]+\\})'s call fails", "Esattamente $1 rosse, contestazione di $2 fallita"],
+    ["(\\{[a-z0-9-]+\\})'s (\\d+) red caught: only (\\d+) there", "Bluff di $1 scoperto, $2 rosse dichiarate ma solo $3 presenti"],
+    ["([a-z0-9-]+) bets (\\d+) blue\\.", "$1 punta su $2 blu."],
+    [
+      "([a-z0-9-]+) calls: (\\d+) blue on the table\\. ([a-z0-9-]+) loses a life\\.",
+      "$1 contesta. Sul tavolo ci sono $2 blu. $3 perde una vita."
+    ],
+    ["Exactly (\\d+) blue: (\\{[a-z0-9-]+\\})'s call fails", "Esattamente $1 blu, contestazione di $2 fallita"],
+    ["(\\{[a-z0-9-]+\\})'s (\\d+) blue caught: only (\\d+) there", "Bluff di $1 scoperto, $2 blu dichiarate ma solo $3 presenti"],
+    ["([a-z0-9-]+) bets (\\d+) green\\.", "$1 punta su $2 verdi."],
+    [
+      "([a-z0-9-]+) calls: (\\d+) green on the table\\. ([a-z0-9-]+) loses a life\\.",
+      "$1 contesta. Sul tavolo ci sono $2 verdi. $3 perde una vita."
+    ],
+    ["Exactly (\\d+) green: (\\{[a-z0-9-]+\\})'s call fails", "Esattamente $1 verdi, contestazione di $2 fallita"],
+    ["(\\{[a-z0-9-]+\\})'s (\\d+) green caught: only (\\d+) there", "Bluff di $1 scoperto, $2 verdi dichiarate ma solo $3 presenti"],
+    ["([a-z0-9-]+) bets (\\d+) yellow\\.", "$1 punta su $2 gialle."],
+    [
+      "([a-z0-9-]+) calls: (\\d+) yellow on the table\\. ([a-z0-9-]+) loses a life\\.",
+      "$1 contesta. Sul tavolo ci sono $2 gialle. $3 perde una vita."
+    ],
+    ["Exactly (\\d+) yellow: (\\{[a-z0-9-]+\\})'s call fails", "Esattamente $1 gialle, contestazione di $2 fallita"],
+    ["(\\{[a-z0-9-]+\\})'s (\\d+) yellow caught: only (\\d+) there", "Bluff di $1 scoperto, $2 gialle dichiarate ma solo $3 presenti"],
+    ["Round (\\d+): ([a-z0-9-]+) starts\\.", "Round $1 · Inizia $2."]
+  ]
+}

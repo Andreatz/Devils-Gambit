@@ -1,0 +1,21 @@
+{
+  "name": "Tris a quattro",
+  "short": "Forma tris del tuo colore e collabora con due bot per fermare l’Ombra.",
+  "strings": {
+    "Your stone. The Shadow threatens {n} squares!": "Tocca a te. L’Ombra minaccia {n} caselle!",
+    "Your stone. The Shadow threatens {n} square!": "Tocca a te. L’Ombra minaccia {n} casella!",
+    "Your stone: build lines, keep the Shadow down.": "Tocca a te. Fai tris e blocca l’Ombra.",
+    "{name} is placing…": "{name} piazza una pedina…",
+    "Round {n}": "Round {n}",
+    "{n} line": "{n} tris",
+    "{n} lines": "{n} tris",
+    "The Shadow": "L’Ombra",
+    "plays after the three of you": "gioca dopo voi tre",
+    "Lines score 100 each, and everyone gets +300 if the board fills up. If the Shadow makes three in a row, the game ends and lines are worth half.": "Ogni tris vale 100 punti. Griglia piena, +300 a tutti. Se l’Ombra fa tris la partita finisce e i tris valgono la metà.",
+    "Arrow keys move, Enter places.": "Frecce per spostarti, Invio per piazzare."
+  },
+  "patterns": [
+    ["(\\d+) lines with one stone", "$1 tris con una pedina"],
+    ["One stone: Shadow blocked, line made", "Una pedina blocca l’Ombra e fa tris"]
+  ]
+}

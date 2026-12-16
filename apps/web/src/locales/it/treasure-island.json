@@ -1,0 +1,26 @@
+{
+  "name": "L’isola del tesoro",
+  "short": "Scava vicino al tesoro conservando più monete possibile.",
+  "strings": {
+    "Island map": "Mappa dell’isola",
+    "Box {n} is up. Your secret bid:": "Scrigno {n} all’asta. Offerta segreta",
+    "Bid sent, waiting…": "Offerta inviata, attendi…",
+    "Bid {n} coins": "Offri {n} monete",
+    "Keys: ↑/↓ change the bid by 1, PgUp/PgDn by 10, Enter bids.": "↑/↓ modifica di 1, PagSu/PagGiù di 10, Invio offre.",
+    "Auction {n} of {total}": "Asta {n} di {total}",
+    "Dig for the treasure": "Scava per il tesoro",
+    "Lit squares still fit your arrows ({n}). Your private box has a cyan rim.": "Le caselle illuminate sono compatibili con le frecce ({n}). Lo scrigno privato ha il bordo azzurro.",
+    "Dug. Waiting for the others…": "Hai scavato. In attesa degli altri…",
+    "Tap a square, then dig. Only once!": "Tocca una casella e scava. Hai un solo tentativo!",
+    "Dig at {square}": "Scava in {square}",
+    "Pick a square": "Scegli una casella",
+    "Keys: arrows move the spade, Enter digs.": "Frecce per spostare la pala, Invio per scavare.",
+    "Box {n}:": "Scrigno {n} ·",
+    "{names} paid {price}": "{names} ha pagato {price}",
+    "nobody bid": "nessuna offerta",
+    "{n} coins": "{n} monete",
+    "Dig points: exact 500, one step off 300, two 150, three 50; plus the coins you keep.": "Centro 500 punti, un passo 300, due 150, tre 50. Aggiungi le monete rimaste.",
+    "Treasure dug up with just the private clue (+500)": "Tesoro trovato con il solo indizio privato (+500)",
+    "The only dig right on the treasure (+500)": "Unico scavo sul tesoro (+500)"
+  }
+}

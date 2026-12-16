@@ -1,0 +1,257 @@
+{
+  "name": "La corsa delle regole",
+  "short": "Raggiungi la casella 18 o vai più lontano degli altri in 15 round.",
+  "strings": {
+    "Write your rule": "Scrivi la tua regola",
+    "Group vote": "Voto di gruppo",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Race track": "Percorso",
+    "GOAL": "ARRIVO",
+    "Prison": "Prigione",
+    "escape card": "carta evasione",
+    "secret rule": "regola segreta",
+    "writing…": "scrive…",
+    "Waiting for the others to write their rules…": "Gli altri stanno scrivendo le regole…",
+    "Roll the die": "Lancia il dado",
+    "{name} is rolling…": "{name} lancia il dado…",
+    "Space or Enter rolls.": "Spazio o Invio per lanciare.",
+    "Group rules": "Regole comuni",
+    "ON": "SÌ",
+    "off": "no",
+    "When…": "Quando…",
+    "then…": "allora…",
+    "Write my secret rule": "Registra la mia regola segreta",
+    "Vote sent. Waiting for the others…": "Voto inviato. In attesa degli altri…",
+    "Switch one group rule?": "Cambiare una regola comune?",
+    "Switch {n} off": "Disattiva la {n}",
+    "Switch {n} on": "Attiva la {n}",
+    "Keep them all": "Mantieni tutte",
+    "Bump: landing on a square with other pieces sends them back 2.": "Spinta · Se arrivi su altre pedine le fai arretrare di 2.",
+    "Strict prison: only an escape roll gets you out of prison.": "Carcere duro · Puoi uscire solo ottenendo evasione col dado.",
+    "Exact finish: overshooting the goal bounces you back.": "Arrivo esatto · Se superi il traguardo torni indietro dei passi in eccesso.",
+    "Big three: a 3 moves 4.": "Tre potenziato · Con un 3 avanzi di 4.",
+    "Write your secret rule.": "Scrivi la tua regola segreta.",
+    "Everyone has a secret rule. The race is on!": "Tutti hanno una regola segreta. Via!",
+    "The group rules stay as they are.": "Le regole comuni restano invariate.",
+    "another player rolls a 1": "un altro giocatore ottiene 1",
+    "I move forward 2": "avanzo di 2",
+    "When another player rolls a 1, I move forward 2.": "Quando un altro giocatore ottiene 1, avanzo di 2.",
+    "they move back 2": "l’altro arretra di 2",
+    "When another player rolls a 1, they move back 2.": "Quando un altro giocatore ottiene 1, l’altro arretra di 2.",
+    "they go to prison": "l’altro va in prigione",
+    "When another player rolls a 1, they go to prison.": "Quando un altro giocatore ottiene 1, l’altro va in prigione.",
+    "I swap places with them if they are ahead": "ci scambiamo di posto se è davanti a me",
+    "When another player rolls a 1, I swap places with them if they are ahead.": "Quando un altro giocatore ottiene 1, ci scambiamo di posto se è davanti a me.",
+    "I get an escape card": "ricevo una carta evasione",
+    "When another player rolls a 1, I get an escape card.": "Quando un altro giocatore ottiene 1, ricevo una carta evasione.",
+    "another player rolls a 3": "un altro giocatore ottiene 3",
+    "When another player rolls a 3, I move forward 2.": "Quando un altro giocatore ottiene 3, avanzo di 2.",
+    "When another player rolls a 3, they move back 2.": "Quando un altro giocatore ottiene 3, l’altro arretra di 2.",
+    "When another player rolls a 3, they go to prison.": "Quando un altro giocatore ottiene 3, l’altro va in prigione.",
+    "When another player rolls a 3, I swap places with them if they are ahead.": "Quando un altro giocatore ottiene 3, ci scambiamo di posto se è davanti a me.",
+    "When another player rolls a 3, I get an escape card.": "Quando un altro giocatore ottiene 3, ricevo una carta evasione.",
+    "another player rolls prison": "un altro giocatore ottiene prigione",
+    "When another player rolls prison, I move forward 2.": "Quando un altro giocatore ottiene prigione, avanzo di 2.",
+    "When another player rolls prison, they move back 2.": "Quando un altro giocatore ottiene prigione, l’altro arretra di 2.",
+    "When another player rolls prison, they go to prison.": "Quando un altro giocatore ottiene prigione, l’altro va in prigione.",
+    "When another player rolls prison, I swap places with them if they are ahead.": "Quando un altro giocatore ottiene prigione, ci scambiamo di posto se è davanti a me.",
+    "When another player rolls prison, I get an escape card.": "Quando un altro giocatore ottiene prigione, ricevo una carta evasione.",
+    "another player lands on a multiple of 4": "un altro giocatore finisce su un multiplo di 4",
+    "When another player lands on a multiple of 4, I move forward 2.": "Quando un altro giocatore finisce su un multiplo di 4, avanzo di 2.",
+    "When another player lands on a multiple of 4, they move back 2.": "Quando un altro giocatore finisce su un multiplo di 4, l’altro arretra di 2.",
+    "When another player lands on a multiple of 4, they go to prison.": "Quando un altro giocatore finisce su un multiplo di 4, l’altro va in prigione.",
+    "When another player lands on a multiple of 4, I swap places with them if they are ahead.": "Quando un altro giocatore finisce su un multiplo di 4, ci scambiamo di posto se è davanti a me.",
+    "When another player lands on a multiple of 4, I get an escape card.": "Quando un altro giocatore finisce su un multiplo di 4, ricevo una carta evasione.",
+    "another player passes me": "un altro giocatore mi supera",
+    "When another player passes me, I move forward 2.": "Quando un altro giocatore mi supera, avanzo di 2.",
+    "When another player passes me, they move back 2.": "Quando un altro giocatore mi supera, l’altro arretra di 2.",
+    "When another player passes me, they go to prison.": "Quando un altro giocatore mi supera, l’altro va in prigione.",
+    "When another player passes me, I swap places with them if they are ahead.": "Quando un altro giocatore mi supera, ci scambiamo di posto se è davanti a me.",
+    "When another player passes me, I get an escape card.": "Quando un altro giocatore mi supera, ricevo una carta evasione."
+  },
+  "patterns": [
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls a 1, I move forward 2\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene 1, avanzo di 2."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls a 1, they move back 2\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene 1, l’altro arretra di 2."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls a 1, they go to prison\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene 1, l’altro va in prigione."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls a 1, I swap places with them if they are ahead\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene 1, ci scambiamo di posto se è davanti a me."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls a 1, I get an escape card\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene 1, ricevo una carta evasione."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls a 3, I move forward 2\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene 3, avanzo di 2."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls a 3, they move back 2\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene 3, l’altro arretra di 2."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls a 3, they go to prison\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene 3, l’altro va in prigione."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls a 3, I swap places with them if they are ahead\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene 3, ci scambiamo di posto se è davanti a me."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls a 3, I get an escape card\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene 3, ricevo una carta evasione."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls prison, I move forward 2\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene prigione, avanzo di 2."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls prison, they move back 2\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene prigione, l’altro arretra di 2."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls prison, they go to prison\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene prigione, l’altro va in prigione."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls prison, I swap places with them if they are ahead\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene prigione, ci scambiamo di posto se è davanti a me."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player rolls prison, I get an escape card\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore ottiene prigione, ricevo una carta evasione."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player lands on a multiple of 4, I move forward 2\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore finisce su un multiplo di 4, avanzo di 2."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player lands on a multiple of 4, they move back 2\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore finisce su un multiplo di 4, l’altro arretra di 2."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player lands on a multiple of 4, they go to prison\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore finisce su un multiplo di 4, l’altro va in prigione."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player lands on a multiple of 4, I swap places with them if they are ahead\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore finisce su un multiplo di 4, ci scambiamo di posto se è davanti a me."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player lands on a multiple of 4, I get an escape card\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore finisce su un multiplo di 4, ricevo una carta evasione."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player passes me, I move forward 2\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore mi supera, avanzo di 2."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player passes me, they move back 2\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore mi supera, l’altro arretra di 2."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player passes me, they go to prison\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore mi supera, l’altro va in prigione."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player passes me, I swap places with them if they are ahead\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore mi supera, ci scambiamo di posto se è davanti a me."
+    ],
+    [
+      "([a-z0-9-]+)'s rule fires: When another player passes me, I get an escape card\\.",
+      "Si attiva la regola di $1. Quando un altro giocatore mi supera, ricevo una carta evasione."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d)\\.",
+      "Voti · $1 cambia $2, $3 cambia $4, $5 cambia $6, $7 cambia $8."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d)\\.",
+      "Voti · $1 mantiene, $2 cambia $3, $4 cambia $5, $6 cambia $7."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d)\\.",
+      "Voti · $1 cambia $2, $3 mantiene, $4 cambia $5, $6 cambia $7."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): keep, ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d)\\.",
+      "Voti · $1 mantiene, $2 mantiene, $3 cambia $4, $5 cambia $6."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d)\\.",
+      "Voti · $1 cambia $2, $3 cambia $4, $5 mantiene, $6 cambia $7."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d)\\.",
+      "Voti · $1 mantiene, $2 cambia $3, $4 mantiene, $5 cambia $6."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep, ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d)\\.",
+      "Voti · $1 cambia $2, $3 mantiene, $4 mantiene, $5 cambia $6."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): keep, ([a-z0-9-]+): keep, ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d)\\.",
+      "Voti · $1 mantiene, $2 mantiene, $3 mantiene, $4 cambia $5."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep\\.",
+      "Voti · $1 cambia $2, $3 cambia $4, $5 cambia $6, $7 mantiene."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep\\.",
+      "Voti · $1 mantiene, $2 cambia $3, $4 cambia $5, $6 mantiene."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep\\.",
+      "Voti · $1 cambia $2, $3 mantiene, $4 cambia $5, $6 mantiene."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): keep, ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep\\.",
+      "Voti · $1 mantiene, $2 mantiene, $3 cambia $4, $5 mantiene."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep, ([a-z0-9-]+): keep\\.",
+      "Voti · $1 cambia $2, $3 cambia $4, $5 mantiene, $6 mantiene."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): keep, ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep, ([a-z0-9-]+): keep\\.",
+      "Voti · $1 mantiene, $2 cambia $3, $4 mantiene, $5 mantiene."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): switch (\\d), ([a-z0-9-]+): keep, ([a-z0-9-]+): keep, ([a-z0-9-]+): keep\\.",
+      "Voti · $1 cambia $2, $3 mantiene, $4 mantiene, $5 mantiene."
+    ],
+    [
+      "Votes: ([a-z0-9-]+): keep, ([a-z0-9-]+): keep, ([a-z0-9-]+): keep, ([a-z0-9-]+): keep\\.",
+      "Voti · $1 mantiene, $2 mantiene, $3 mantiene, $4 mantiene."
+    ],
+    ["([a-z0-9-]+) rolls (\\d)\\.", "$1 ottiene $2."],
+    ["([a-z0-9-]+) rolls prison\\.", "$1 ottiene prigione."],
+    ["([a-z0-9-]+) rolls escape\\.", "$1 ottiene evasione."],
+    ["([a-z0-9-]+) rolled (\\d)", "$1 ha ottenuto $2"],
+    ["([a-z0-9-]+) rolled prison", "$1 ha ottenuto prigione"],
+    ["([a-z0-9-]+) rolled escape", "$1 ha ottenuto evasione"],
+    ["([a-z0-9-]+) bumps ([a-z0-9-]+) back to (\\d+)\\.", "$1 rimanda $2 alla casella $3."],
+    ["([a-z0-9-]+) uses an escape card and stays out of prison\\.", "$1 usa una carta evasione ed evita la prigione."],
+    ["([a-z0-9-]+) goes to prison\\.", "$1 va in prigione."],
+    ["([a-z0-9-]+) escapes from prison\\.", "$1 evade."],
+    ["([a-z0-9-]+) has served the time and is free\\.", "$1 ha scontato la pena ed esce."],
+    ["([a-z0-9-]+) gets an escape card\\.", "$1 riceve una carta evasione."],
+    ["([a-z0-9-]+)'s rule fires again\\.", "La regola di $1 si riattiva."],
+    ["Group rule (\\d) is now on\\.", "Regola comune $1 attivata."],
+    ["Group rule (\\d) is now off\\.", "Regola comune $1 disattivata."],
+    ["Votes: (.*)\\.", "Voti · $1."],
+    ["Reaches the goal on (\\{[a-z0-9-]+\\})'s roll", "Traguardo raggiunto sul lancio di $1"],
+    ["Rule pushes (\\{[a-z0-9-]+\\}) back off the goal", "Una regola allontana $1 dal traguardo"],
+    ["Swap with (\\{[a-z0-9-]+\\}): from (\\d+) to (\\d+)", "Scambio con $1, da $2 a $3"]
+  ]
+}

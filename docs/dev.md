@@ -78,7 +78,7 @@ the door): the **∞** in the top bar opens them in a window of their own, at ht
     *Rebuild from report* to get the same table again.
   - The Puppeteer shows every seat's secrets, so the server refuses its requests when they come through the tunnel.
 - **Book of Souls** (`dev/Atlas.tsx`; `#/dev/book-of-souls`): every game in one table: its rules page (How to play, Rules in detail, Goal, Replay
-  moments), the Hungarian How to play, the Hungarian texts (every `t('…')` of its screen without a Hungarian line
+  moments), the Italian How to play, the Italian texts (every `t('…')` of its screen without a Italian line
   is listed), the show pages, the icon and the number of tests. A click on a name lists what is missing and the
   game's files; *Puppeteer* opens the game there.
 

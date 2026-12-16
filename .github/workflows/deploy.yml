@@ -22,10 +22,16 @@ jobs:
         with:
           workspaces: crates
       - run: bun install --frozen-lockfile
-      - run: bunx biome ci .
+      - run: bun scripts/check-italian.mjs
+      - run: bunx biome ci . --max-diagnostics=100
+        id: quality
+        continue-on-error: true
       - run: bun run test
       - run: bun run build
       - run: bun run typecheck
+      - name: Check formatting and lint result
+        if: steps.quality.outcome == 'failure'
+        run: exit 1
       - uses: actions/upload-pages-artifact@v4
         with:
           path: apps/web/dist
@@ -33,7 +39,7 @@ jobs:
   deploy:
     needs: build
     # GitHub Pages needs a public repository on the free plan.
-    if: ${{ !github.event.repository.private }}
+    if: ${{ github.event_name == 'workflow_dispatch' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

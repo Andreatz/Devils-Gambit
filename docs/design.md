@@ -8,14 +8,10 @@ pick one and play. Solo puzzles are played alone; games for several players are 
 - **Platform:** a single-page React + TypeScript web app for desktop (wider layout, keyboard shortcuts)
   and phone (portrait, one hand). No native app.
 - **Language:** everything in the product and the docs is English.
-  - **Hungarian** (decided 2026-11-26): the page has an EN / HU switch in the top bar and starts in
-    the browser's language (the choice is kept). In Hungarian everything is translated except
-    the names: the game names stay the show's English names, with the Hungarian one under them in
-    brackets, and the title stays "Wicked Plan" with "(Gonosz terv)" under it. The repo, code, docs
-    and commits stay English. How: `apps/web/src/i18n.ts` (`t(english)`: the English text is the
-    key, a missing translation shows the English); `locales/hu/common.ts` for the page,
-    `locales/hu/<game-id>.ts` per game (Hungarian name (used by the search; the page shows the English name) and short, screen strings, patterns for the
-    lines the rules write) and `locales/hu/howto/<game-id>.md` (the Hungarian How to play).
+  - **Language**. Italian is the default. The IT / EN switch remembers the choice.
+    The keys in `apps/web/src/locales/it/*.json` are the English source texts. Each game
+    has a translated title, summary, interface and server messages. Its play guide lives in
+    `locales/it/howto/<game-id>.md`. The client sends the selected language on game start.
 - **Every game runs on the server** (decided 2026-12-07): solo puzzles and games for several players
   alike. The Rust server (`crates/server`) holds each game's `State`, runs its clock and bots, and
   sends a player only their own view over one WebSocket (`/ws`); the page only shows views and sends

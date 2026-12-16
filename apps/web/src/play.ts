@@ -4,6 +4,7 @@
 // clock and the bots run there; the player sits in seat "you".
 
 import { useSyncExternalStore } from 'react';
+import { currentLang } from './i18n';
 import type { GameInfo, Moment, PlayerResult } from './types';
 
 /** How long a replay stays up unless it is skipped. */
@@ -64,7 +65,7 @@ function connect(): void {
     // A game open when the connection dropped starts again: the server forgot it.
     if (state.current) {
       lastSeq = 0;
-      send({ type: 'start', gameId: state.current.gameId });
+      send({ type: 'start', language: currentLang(), gameId: state.current.gameId });
       send({ type: 'pause', paused: paused || state.replay !== null });
     }
   };
@@ -123,7 +124,7 @@ export function start(gameId: string): void {
     return;
   }
   set({ current: { gameId, view: null, results: null }, error: null });
-  send({ type: 'start', gameId });
+  send({ type: 'start', language: currentLang(), gameId });
 }
 
 export function stop(): void {

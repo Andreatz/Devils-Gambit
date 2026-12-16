@@ -1,0 +1,36 @@
+{
+  "name": "Il peso del 13",
+  "short": "Fai punti in 10 round aggiungendo pietre senza superare 13.",
+  "strings": {
+    "red": "rosso",
+    "blue": "blu",
+    "green": "verde",
+    "gold": "oro",
+    "passed": "passo",
+    "rainbow": "arcobaleno",
+    "You {play}. Waiting…": "La tua mossa · {play}. Attendi…",
+    "Pick a card, or pass.": "Scegli una carta o passa.",
+    "Tap a stack to play it there.": "Tocca una pila per giocare lì.",
+    "You {play}: {points}.": "La tua mossa · {play} ({points}).",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "full": "piena",
+    "overloaded": "sovraccarica",
+    "{n} left": "restano {n}",
+    "{n} cards · {p} passes": "{n} carte · {p} passi",
+    "chip": "gettone",
+    "ready": "pronto",
+    "thinking…": "sta pensando…",
+    "Pass ({n} left)": "Passa (restano {n})",
+    "Play on its colour": "Gioca sul suo colore",
+    "Rainbow chip ready: tap another stack to use it.": "Gettone arcobaleno disponibile. Tocca un’altra pila per usarlo.",
+    "Rainbow chip used.": "Gettone arcobaleno usato.",
+    "1–8 pick a card · Q W E R stack · Enter its own stack · P pass.": "1–8 carta · Q W E R pila · Invio stesso colore · P passa."
+  },
+  "patterns": [
+    ["Rainbow (\\d) fills red to exactly 13", "Arcobaleno $1 porta il rosso a 13"],
+    ["Rainbow (\\d) fills blue to exactly 13", "Arcobaleno $1 porta il blu a 13"],
+    ["Rainbow (\\d) fills green to exactly 13", "Arcobaleno $1 porta il verde a 13"],
+    ["Rainbow (\\d) fills gold to exactly 13", "Arcobaleno $1 porta l’oro a 13"],
+    ["Lead stolen in the very last round", "Sorpasso all’ultimo round"]
+  ]
+}

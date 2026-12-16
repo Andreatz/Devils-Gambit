@@ -1535,7 +1535,7 @@ a.btn {
   text-shadow: 0 0 10px color-mix(in srgb, var(--cyan) 70%, transparent);
 }
 
-/* EN / HU in the top bar: two small letters, the chosen one lit in cyan. */
+/* IT / EN in the top bar: two small letters, the chosen one lit in cyan. */
 .lang-switch {
   display: inline-flex;
   min-width: 0;
@@ -1558,7 +1558,7 @@ a.btn {
   cursor: pointer;
 }
 
-/* On a narrow phone the two in-page links give way, so the brand and EN / HU fit in the bar. */
+/* On a narrow phone the two in-page links give way, so the brand and IT / EN fit in the bar. */
 @media (max-width: 559px) {
   .topbar .topnav a {
     display: none;
@@ -1576,16 +1576,6 @@ a.btn {
   text-shadow: 0 0 8px color-mix(in srgb, var(--cyan) 60%, transparent);
 }
 
-/* In Hungarian the page title gets its Hungarian one under it, in brackets and smaller. */
-.title-hu {
-  display: block;
-  font-family: inherit;
-  font-weight: 400;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-  font-size: 0.45em;
-  margin-top: 4px;
-}
 
 .topnav a {
   display: inline-flex;
@@ -3030,4 +3020,11 @@ button.chip:has(.chip-icon) {
 .snap-inner .timer,
 .snap-inner .key-hint {
   display: none;
+}
+
+:lang(it) .btn,
+:lang(it) .chip-label,
+:lang(it) .game-title h2 {
+  overflow-wrap: anywhere;
+  white-space: normal;
 }

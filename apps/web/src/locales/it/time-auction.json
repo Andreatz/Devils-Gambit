@@ -1,0 +1,39 @@
+{
+  "name": "Asta del tempo",
+  "short": "Usa la tua riserva di 100 secondi per vincere più gettoni.",
+  "strings": {
+    "Your bank is empty: you sit this one out.": "Riserva esaurita. Salti il round.",
+    "Keep holding…": "Continua a tenere premuto…",
+    "Press and hold the button.": "Tieni premuto il pulsante.",
+    "Starting in {n}… let go now to pass.": "Inizio tra {n}… rilascia ora per passare.",
+    "You pass this round.": "Passi questo round.",
+    "Bidding: {time}": "Offerta · {time}",
+    "You let go at {time}. Waiting…": "Hai rilasciato a {time}. Attendi…",
+    "You sit this one out. Waiting…": "Salti il round. Attendi…",
+    "You win the token.": "Hai vinto il gettone.",
+    "{name} wins the token.": "{name} vince il gettone.",
+    "Nobody wins the token.": "Nessuno vince il gettone.",
+    "Final round": "Ultimo round",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Clock running": "Tempo in corso",
+    "out of time": "tempo esaurito",
+    "holding": "tiene premuto",
+    "not yet": "non ancora",
+    "tokens": "gettoni",
+    "no tokens": "nessun gettone",
+    "Round {n}: You won ({b} bid)": "Round {n} · Hai vinto ({b} offerte)",
+    "Round {n}: {name} won ({b} bid)": "Round {n} · Vince {name} ({b} offerte)",
+    "Round {n}: no winner ({b} bid)": "Round {n} · Nessun vincitore ({b} offerte)",
+    "Your bank": "La tua riserva",
+    "You held {time}.": "Hai tenuto premuto per {time}.",
+    "HOLDING": "PREMUTO",
+    "HOLD": "TIENI PREMUTO",
+    "Or hold Space.": "Oppure tieni premuta la barra spaziatrice."
+  },
+  "patterns": [
+    ["Third token in a row", "Terzo gettone di fila"],
+    ["Last token of the game takes the sole lead", "Ultimo gettone e primo posto in solitaria"],
+    ["Sole lead taken in round (\\d+) of (\\d+)", "Primo posto in solitaria al round $1 di $2"],
+    ["Token won with a hold of just ([\\d.]+) s", "Gettone vinto in appena $1 s"]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Conta i rettangoli",
+  "short": "Trova tutti i rettangoli, compresi i quadrati e la cornice esterna.",
+  "strings": {
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Last round:": "Ultimo round",
+    "right, +{n}": "esatto, +{n}",
+    "{given} – the answer: {answer}": "{given} – risposta corretta {answer}",
+    "no answer": "nessuna risposta",
+    "Figure": "Figura",
+    "How many rectangles are there? (Squares count too.)": "Quanti rettangoli ci sono? Conta anche i quadrati.",
+    "All five figures counted right": "Tutte e cinque le figure contate correttamente"
+  },
+  "patterns": [
+    ["(\\d+) rectangles counted with (\\d+) s to spare", "$1 rettangoli contati con $2 s di anticipo"]
+  ]
+}

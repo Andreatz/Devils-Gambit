@@ -1,0 +1,25 @@
+{
+  "name": "Stendi il prato",
+  "short": "Crea la zona d’erba più estesa e il quadrato pieno più grande del tuo colore.",
+  "strings": {
+    "Grass piece": "Zolla",
+    "Round {n} of {total}": "Round {n} di {total}",
+    "Square {x}, {y}": "Casella {x}, {y}",
+    "The field is full.": "Campo pieno.",
+    "Your turn: tap where the piece goes, tap again to lay it.": "Tocca la posizione, poi di nuovo per posare.",
+    "{name} is laying grass…": "{name} sta stendendo il prato…",
+    "this round": "questo round",
+    "next": "prossima",
+    "Turn": "Ruota",
+    "Flip": "Ribalta",
+    "Lay": "Posa",
+    "laying": "posa",
+    "patch {n} · square {side}×{side}": "zona {n} · quadrato {side}×{side}",
+    "Score: 10 per square of your largest patch + 20 × side² of your largest grass square.": "10 punti per casella della zona più estesa + 20 × lato² del quadrato pieno più grande.",
+    "Keys: arrows move, R turns, F flips, Enter lays.": "Frecce per spostare, R ruota, F ribalta, Invio posa.",
+    "First 3×3 square of grass on the field": "Primo quadrato d’erba 3×3 sul campo"
+  },
+  "patterns": [
+    ["A (\\d+)×(\\d+) square of grass: (\\d+) bonus", "Quadrato d’erba $1×$2, bonus $3"]
+  ]
+}
