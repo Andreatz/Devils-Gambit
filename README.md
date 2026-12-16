@@ -21,7 +21,19 @@ Apri [localhost:5173](http://localhost:5173). Il comando avvia la pagina React e
 
 Per usare la versione compilata esegui `bun run build` e poi `bun run server`. Apri [localhost:8787](http://localhost:8787).
 
-**GitHub Pages** può mostrare il catalogo, le regole e le schermate iniziali. Per fare mosse e giocare una partita completa serve il server Rust. La pubblicazione statica richiede l’attivazione di Pages con GitHub Actions e l’avvio manuale del flusso di lavoro.
+## GitHub Pages
+
+[Gioca dal browser](https://andreatz.github.io/Devils-Gambit/). Le regole Rust vengono eseguite in WebAssembly in un worker dedicato. Ogni scheda gestisce la propria partita, compresi i bot e i timer. Ricaricando la pagina si perde la partita corrente.
+
+Il workflow `Test and deploy` pubblica solo `apps/web/dist` dopo i controlli su `main`. In **Settings → Pages** la sorgente è **GitHub Actions**. Per provare la stessa versione in locale esegui
+
+```sh
+rustup target add wasm32-unknown-unknown
+bun run build:pages
+python3 -m http.server 8080 --directory apps/web/dist
+```
+
+Apri [localhost:8080](http://localhost:8080).
 
 ## Verifiche
 

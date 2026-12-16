@@ -11,6 +11,8 @@
     "dev": "bun scripts/dev.mjs",
     "server": "cargo run --release --manifest-path crates/Cargo.toml -p wp-server",
     "build": "cargo run --release --manifest-path crates/Cargo.toml -p wp-rules --bin offline -- apps/web/public/offline.json && bun run --filter @wicked-plan/web build",
+    "pages": "cargo rustc --release --manifest-path crates/Cargo.toml -p wp-rules --lib --crate-type cdylib --target wasm32-unknown-unknown && bun scripts/pages.mjs",
+    "build:pages": "bun run build && bun run pages",
     "test": "cargo test --manifest-path crates/Cargo.toml",
     "typecheck": "bun run --filter '*' typecheck",
     "lint": "biome lint .",

@@ -4,9 +4,12 @@
 //! Every module in `games` exports `pub struct Rules` (or a `pub type Rules`)
 //! implementing `Game`.
 
+#[cfg(target_arch = "wasm32")]
+mod browser;
 pub mod game;
 pub mod quiz;
 pub mod rng;
+pub mod table;
 
 use game::{Game, GameInfo, Session, Typed, with_bots};
 

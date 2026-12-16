@@ -1,7 +1,5 @@
 // The game being played, as a tiny store React reads with useSyncExternalStore.
-// Every game runs on the server (crates/server; the protocol is in its main.rs): the page opens
-// one WebSocket, starts a game, sends your moves and shows the view the server sends back. The
-// clock and the bots run there; the player sits in seat "you".
+// Local server and static Pages builds use the same Rust table protocol.
 
 import { useSyncExternalStore } from 'react';
 import { currentLang } from './i18n';
@@ -19,7 +17,7 @@ export interface PlayState {
   /** A big moment being replayed: the game is frozen until it ends (docs/design.md, Replays). */
   replay: Moment | null;
   error: string | null;
-  /** No server answers (GitHub Pages): the page shows the picker, the rules and each game's opening screen. */
+  /** The catalogue and previews come from the static build. */
   offline: boolean;
 }
 
@@ -31,6 +29,8 @@ let state: PlayState = { ready: false, games: [], current: null, replay: null, e
 /** Without a server: every game's opening view, from offline.json (`bun run build` writes it). */
 let offlineViews: Record<string, unknown> = {};
 const OFFLINE = 'Playing needs the game server. This is the opening screen.';
+const enginePath = document.querySelector<HTMLMetaElement>('meta[name="game-engine"]')?.content;
+let worker: Worker | null = null;
 let socket: WebSocket | null = null;
 let paused = false;
 let lastSeq = 0;
@@ -47,7 +47,8 @@ function set(patch: Partial<PlayState>): void {
 const address = (path: string) => new URL(path, location.href);
 
 function send(msg: object): void {
-  if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(msg));
+  if (worker) worker.postMessage(msg);
+  else if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(msg));
 }
 
 /** Shows a message for a moment (a refused move, a dropped connection). */
@@ -119,7 +120,7 @@ export function endReplay(): void {
 
 export function start(gameId: string): void {
   stop();
-  if (state.offline) {
+  if (state.offline && !worker) {
     set({ current: { gameId, view: offlineViews[gameId] ?? null, results: null }, error: OFFLINE });
     return;
   }
@@ -170,7 +171,7 @@ export function move(m: unknown): void {
     moveHandler(m);
     return;
   }
-  if (state.offline) {
+  if (state.offline && !worker) {
     set({ error: OFFLINE });
     return;
   }
@@ -178,24 +179,54 @@ export function move(m: unknown): void {
   send({ type: 'move', move: m });
 }
 
+function startWorker(path: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const local = new Worker(new URL('./engine.worker.ts', import.meta.url), { type: 'module' });
+    const fail = () => {
+      local.terminate();
+      if (worker === local) {
+        worker = null;
+        stop();
+        set({ error: 'Could not load the game engine. Reload the page.', ready: false });
+      }
+      reject(new Error('Game engine failed'));
+    };
+    local.onerror = fail;
+    local.onmessage = ({ data }) => {
+      if (data.type === 'failed') return fail();
+      if (data.type === 'ready') {
+        worker = local;
+        resolve();
+      } else {
+        receive(data);
+      }
+    };
+    local.postMessage({ type: 'init', url: address(path).href });
+  });
+}
+
 async function load(): Promise<void> {
-  try {
-    const r = await fetch(address('api/catalogue'));
-    if (!r.ok) throw new Error(r.statusText);
-    set({ ready: true, games: (await r.json()) as GameInfo[], error: null });
-    connect();
-  } catch {
-    // No server: the built page brings the game list and the opening screens with it.
+  if (!enginePath) {
     try {
-      const r = await fetch(address('offline.json'));
+      const r = await fetch(address('api/catalogue'));
       if (!r.ok) throw new Error(r.statusText);
-      const data = (await r.json()) as { catalogue: GameInfo[]; previews: Record<string, unknown> };
-      offlineViews = data.previews;
-      set({ ready: true, offline: true, games: data.catalogue, error: null });
+      set({ ready: true, games: (await r.json()) as GameInfo[], error: null });
+      connect();
+      return;
     } catch {
-      set({ error: 'The game server is not running.' });
-      setTimeout(load, RETRY_MS * 2);
+      // A regular build can still show previews if the local server is down.
     }
+  }
+  try {
+    const r = await fetch(address('offline.json'));
+    if (!r.ok) throw new Error(r.statusText);
+    const data = (await r.json()) as { catalogue: GameInfo[]; previews: Record<string, unknown> };
+    offlineViews = data.previews;
+    if (enginePath) await startWorker(enginePath);
+    set({ ready: true, offline: true, games: data.catalogue, error: null });
+  } catch {
+    set({ error: enginePath ? 'Could not load the game engine. Reload the page.' : 'The game server is not running.' });
+    setTimeout(load, RETRY_MS * 2);
   }
 }
 load();

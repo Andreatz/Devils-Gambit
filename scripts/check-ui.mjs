@@ -1,10 +1,12 @@
-// Run against the built site served by wp-server. CI installs Playwright in a temporary directory.
+// Test both wp-server and the static Pages bundle. CI installs Playwright in a temporary directory.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
-const base = 'http://127.0.0.1:8787/';
-const games = await (await fetch(`${base}api/catalogue`)).json();
+const base = process.env.BASE_URL || 'http://127.0.0.1:8787/';
+const source = process.env.BASE_URL ? 'offline.json' : 'api/catalogue';
+const data = await (await fetch(new URL(source, base))).json();
+const games = data.catalogue ?? data;
 assert.equal(games.length, 60);
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
@@ -12,6 +14,12 @@ try {
   page.setDefaultTimeout(8000);
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
+  if (process.env.BASE_URL) {
+    page.on('websocket', (ws) => errors.push(ws.url()));
+    page.on('response', (res) => {
+      if (res.status() >= 400) errors.push(`${res.status()} ${res.url()}`);
+    });
+  }
   await page.goto(base);
   await page.waitForSelector('.game-btn');
   assert.equal(await page.locator('html').getAttribute('lang'), 'it');
@@ -34,6 +42,17 @@ try {
     await page.waitForSelector('.game-screen .game-title h2');
     assert.equal(await page.locator('.game-screen .game-title h2').first().textContent(), name);
     assert.equal(await page.locator('.banner.error').count(), 0);
+    if (id === 'count-the-cubes') {
+      const rounds = await page.locator('.dots .dot').count();
+      assert.ok(rounds > 0);
+      for (let i = 0; i < rounds; i++) {
+        await page.locator('.pad-keys .key').first().click();
+        await page.locator('.pad-keys .key.ok').click();
+        await page.locator('.dots .dot:is(.ok, .bad)').nth(i).waitFor();
+      }
+      await page.waitForSelector('.card.result .score.big');
+      console.log('Partita completata', await page.locator('.card.result .score.big').textContent());
+    }
     if (id === 'word-block-tower') {
       assert.match(await page.locator('.wbt-topic strong').innerText(), /animali|frutta|colori|corpo|cucina|meteo/i);
     }

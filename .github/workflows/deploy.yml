@@ -23,7 +23,6 @@ jobs:
           workspaces: crates
       - run: bun install --frozen-lockfile
       - run: bun scripts/check-italian.mjs
-      - run: bunx biome ci .
       - run: bun run test
       - run: bun run build
       - run: bun run typecheck
@@ -37,6 +36,20 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8787/api/catalogue >/dev/null
           node "$RUNNER_TEMP/ui/check-ui.mjs"
+      - run: rustup target add wasm32-unknown-unknown
+      - run: bun run pages
+      - name: Play the static build in a project subdirectory without the Rust server
+        run: |
+          site="$RUNNER_TEMP/site/Devils-Gambit"
+          mkdir -p "$site"
+          cp -R apps/web/dist/. "$site/"
+          python3 -m http.server 8788 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" >"$RUNNER_TEMP/pages.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          export BASE_URL=http://127.0.0.1:8788/Devils-Gambit/
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS "$BASE_URL" >/dev/null
+          node "$RUNNER_TEMP/ui/check-ui.mjs"
+      - run: bunx biome ci .
       - uses: actions/upload-pages-artifact@v4
         with:
           path: apps/web/dist
@@ -44,7 +57,7 @@ jobs:
   deploy:
     needs: build
     # GitHub Pages needs a public repository on the free plan.
-    if: ${{ github.event_name == 'workflow_dispatch' && !github.event.repository.private }}
+    if: ${{ github.ref == 'refs/heads/main' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
