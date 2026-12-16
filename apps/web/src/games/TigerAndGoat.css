@@ -1,0 +1,81 @@
+.tiger-and-goat-board {
+  max-height: 58dvh;
+  aspect-ratio: 1;
+}
+
+/* The lines are the board (they show which points connect), so a little stronger than --board-line. */
+.tiger-and-goat-line {
+  stroke: color-mix(in srgb, var(--silver) 40%, transparent);
+  stroke-width: 0.04;
+}
+
+.tiger-and-goat-point {
+  cursor: pointer;
+}
+
+.tiger-and-goat-point .hit {
+  fill: transparent;
+}
+
+.tiger-and-goat-point .stone {
+  fill: color-mix(in srgb, var(--silver) 45%, transparent);
+}
+
+.tiger-and-goat-point .eye {
+  fill: var(--bg);
+}
+
+/* Tigers and goats are faceted heads coloured by side: yours seat 0, the opponent's seat 1. */
+.tiger-and-goat-point.tiger .stone,
+.tiger-and-goat-point.goat .stone {
+  fill: var(--seat-1);
+}
+
+.tiger-and-goat-point.mine .stone {
+  fill: var(--seat-0);
+  filter: drop-shadow(0 0 0.1px color-mix(in srgb, var(--seat-0) 45%, transparent));
+}
+
+.tiger-and-goat-point.last .hit {
+  stroke: var(--muted);
+  stroke-width: 0.03;
+  stroke-dasharray: 0.08 0.06;
+}
+
+.tiger-and-goat-point.can .hit {
+  fill: color-mix(in srgb, var(--cyan) 22%, transparent);
+}
+
+/* The selected piece gets a ring around its head. */
+.tiger-and-goat-point.sel .hit {
+  stroke: var(--text);
+  stroke-width: 0.06;
+  stroke-dasharray: none;
+}
+
+.tiger-and-goat-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tiger-and-goat-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  min-height: var(--touch);
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.tiger-and-goat-tab.on {
+  border-color: var(--accent-2);
+}
+
+.tiger-and-goat-tab.turn strong {
+  color: var(--accent-2);
+}

@@ -1,0 +1,98 @@
+.piggy-bank-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* A faceted pink pig (docs/design.md, Icons are faceted): the facets are white and black overlays. */
+.piggy-bank-pig {
+  width: 140px;
+  flex: none;
+  fill: var(--g-pink);
+}
+
+.piggy-bank-pig .eye {
+  fill: var(--bg);
+}
+
+.piggy-bank-pig .count {
+  text-anchor: middle;
+  font-size: 30px;
+  font-weight: 800;
+  fill: #12111a;
+}
+
+.piggy-bank-pig.open {
+  animation: piggy-bank-shake 0.5s;
+}
+
+.piggy-bank-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.piggy-bank-coin {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.piggy-bank-white {
+  fill: var(--g-white);
+}
+
+/* Black coins keep a silver edge so they show on the dark page. */
+.piggy-bank-black {
+  fill: var(--g-black);
+}
+
+.piggy-bank-black .edge {
+  stroke: var(--silver);
+  stroke-width: 1.2;
+}
+
+.piggy-bank-pending {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  min-height: 30px;
+  align-items: center;
+}
+
+.piggy-bank-pending .piggy-bank-coin {
+  width: 28px;
+  height: 28px;
+}
+
+.piggy-bank-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.piggy-bank-stepper .key {
+  width: 64px;
+}
+
+.piggy-bank-stepper strong {
+  font-size: 2.4rem;
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.list li.piggy-bank-holder {
+  outline: 2px solid var(--accent-2);
+}
+
+@keyframes piggy-bank-shake {
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}

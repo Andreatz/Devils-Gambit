@@ -1,0 +1,123 @@
+.sniper-holdem-table {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--board);
+  border: 1px solid var(--line);
+}
+
+.sniper-holdem-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.sniper-holdem-card {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 46px;
+  height: 64px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+.sniper-holdem-card.small {
+  width: 32px;
+  height: 44px;
+  font-size: 0.95rem;
+  padding: 3px 4px;
+}
+
+/* The faceted suit mark (docs/design.md, Icons are faceted), in the card's colour. */
+.sniper-holdem-card svg {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.sniper-holdem-card.small svg {
+  width: 9px;
+  height: 9px;
+  right: 4px;
+  bottom: 4px;
+}
+
+.sniper-holdem-card.red {
+  color: var(--g-red);
+}
+
+.sniper-holdem-card.blue {
+  color: var(--g-blue);
+}
+
+.sniper-holdem-card.green {
+  color: var(--g-green);
+}
+
+.sniper-holdem-card.gold {
+  color: var(--g-yellow);
+}
+
+.sniper-holdem-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.list li.sniper-holdem-turn,
+.list li.sniper-holdem-win {
+  outline: 2px solid var(--accent-2);
+}
+
+.list li.sniper-holdem-win {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-2) 45%, transparent);
+}
+
+.list li.sniper-holdem-out {
+  opacity: 0.5;
+}
+
+.sniper-holdem-hit {
+  color: var(--bad);
+  text-decoration: line-through;
+  font-size: 0.85rem;
+}
+
+.sniper-holdem-mine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.sniper-holdem-snipes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.sniper-holdem-snipes .sniper-holdem-own {
+  --edge: var(--accent-2);
+}

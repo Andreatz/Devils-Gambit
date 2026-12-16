@@ -1,0 +1,114 @@
+.time-auction-live {
+  background: color-mix(in srgb, var(--accent) 40%, var(--panel));
+}
+
+.time-auction-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.time-auction-dot.on {
+  background: var(--ok);
+}
+
+.time-auction-tokens {
+  display: flex;
+  gap: 4px;
+}
+
+/* A gold token: a faceted gold octagon with an hourglass cut in it (Token). */
+.time-auction-tokens svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--g-yellow);
+}
+
+.time-auction-tokens .eye {
+  fill: var(--bg);
+}
+
+.time-auction-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.time-auction-bank {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.time-auction-bar {
+  position: relative;
+  height: 28px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.time-auction-bar div {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--cyan) 40%, var(--bg));
+  transition: width 0.25s linear;
+}
+
+.time-auction-bar span {
+  position: relative;
+}
+
+.time-auction-btn {
+  align-self: center;
+  width: min(50vw, 200px);
+  margin-bottom: 10px;
+  aspect-ratio: 1;
+  margin-top: auto;
+  border-radius: 50%;
+  border: 6px solid var(--violet);
+  background: radial-gradient(
+    circle at 40% 35%,
+    color-mix(in srgb, var(--violet) 40%, var(--panel)),
+    color-mix(in srgb, var(--violet) 14%, var(--bg)) 70%
+  );
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--violet) 30%, var(--bg));
+  transition:
+    transform 0.06s,
+    box-shadow 0.06s;
+}
+
+.time-auction-btn.held {
+  transform: translateY(6px);
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--violet) 30%, var(--bg)),
+    0 0 12px color-mix(in srgb, var(--violet) 45%, transparent);
+  background: radial-gradient(
+    circle at 40% 35%,
+    color-mix(in srgb, var(--violet) 62%, var(--panel)),
+    color-mix(in srgb, var(--violet) 30%, var(--bg)) 70%
+  );
+}
+
+.time-auction-btn:disabled {
+  opacity: 0.4;
+}

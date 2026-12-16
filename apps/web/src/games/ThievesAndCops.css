@@ -1,0 +1,158 @@
+.tc-map {
+  width: 100%;
+  max-height: 58dvh;
+}
+
+.tc-line {
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.tc-hit {
+  fill: transparent;
+}
+
+.tc-dot {
+  fill: var(--text);
+  stroke: var(--board);
+  stroke-width: 4;
+}
+
+.tc-station.can {
+  cursor: pointer;
+}
+
+.tc-station.can .tc-hit {
+  fill: color-mix(in srgb, var(--cyan) 22%, transparent);
+  stroke: var(--accent-2);
+  stroke-width: 2;
+}
+
+.tc-station.chosen .tc-dot {
+  fill: var(--accent-2);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cyan) 45%, transparent));
+}
+
+.tc-name {
+  fill: var(--muted);
+  font-size: 17px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.tc-loot {
+  fill: var(--g-yellow);
+}
+
+.tc-loot .edge,
+.tc-token .edge {
+  stroke: var(--board);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.tc-taken {
+  fill: var(--bad);
+  font-size: 16px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.tc-ghost circle {
+  fill: none;
+  stroke: var(--g-red);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.tc-token text,
+.tc-ghost text {
+  fill: var(--bg);
+  font-size: 13px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.tc-token.police {
+  fill: var(--g-blue);
+}
+
+.tc-token.thief {
+  fill: var(--g-red);
+}
+
+.tc-token.corrupt {
+  fill: var(--g-orange);
+}
+
+.tc-token.me .edge {
+  stroke: var(--seat-0);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--seat-0) 45%, transparent));
+}
+
+.tc-token.caught {
+  opacity: 0.4;
+}
+
+.tc-ghost text {
+  fill: var(--g-red);
+  font-size: 10px;
+}
+
+.tc-card {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+}
+
+.tc-card p {
+  margin: 4px 0 0;
+}
+
+.tc-card.tc-thief,
+.tc-card.tc-corrupt {
+  border-color: var(--g-red);
+}
+
+.tc-accuse {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tc-badge {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 22px;
+  color: var(--bg);
+  background: var(--g-blue);
+}
+
+.tc-badge.thief {
+  background: var(--g-red);
+}
+
+.tc-badge.corrupt {
+  background: var(--g-orange);
+}
+
+.tc-players li {
+  padding: 6px 10px;
+}
+
+.tc-log p {
+  margin: 2px 0;
+}
+
+.tc-log p:first-child {
+  color: var(--accent-2);
+}

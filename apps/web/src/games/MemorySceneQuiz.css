@@ -1,0 +1,82 @@
+.msq-scene {
+  max-height: 42dvh;
+}
+
+.drawing.msq-scene {
+  background: var(--board);
+  border: 1px solid var(--line);
+}
+
+.msq-cell {
+  fill: var(--board);
+  stroke: var(--board-line);
+  stroke-width: 1.5;
+}
+
+.msq-hidden {
+  fill: var(--muted);
+  font-size: 32px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* The dark edge is on the silhouette only, not on the facet overlays (which carry their own fill). */
+.msq-shape {
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+
+.msq-shape [fill] {
+  stroke: none;
+}
+
+.msq-shape.red {
+  fill: var(--g-red);
+}
+
+.msq-shape.blue {
+  fill: var(--g-blue);
+}
+
+.msq-shape.green {
+  fill: var(--g-green);
+}
+
+.msq-shape.yellow {
+  fill: var(--g-yellow);
+}
+
+.msq-shape.purple {
+  fill: var(--g-purple);
+}
+
+.msq-question {
+  font-size: 1.15rem;
+}
+
+.msq-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.msq-option {
+  min-height: 56px;
+  text-transform: capitalize;
+}
+
+/* The key number only where there is a keyboard; it would clash with number answers on a phone. */
+.msq-key {
+  display: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-right: 6px;
+  font-weight: 400;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .msq-key {
+    display: inline;
+  }
+}

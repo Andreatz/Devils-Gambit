@@ -1,0 +1,130 @@
+.ata-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+
+.ata-cell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 1px solid var(--board-line);
+  background: var(--board);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: default;
+}
+
+.ata-cell:has(svg) {
+  background: var(--glass);
+  border-color: var(--glass-edge);
+}
+
+.ata-grid.placing .ata-cell:not(:disabled) {
+  border-color: var(--accent-2);
+  cursor: pointer;
+}
+
+.ata-cell.cursor {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 12px color-mix(in srgb, var(--violet) 45%, transparent);
+}
+
+.ata-cell.big {
+  width: 64px;
+  height: 64px;
+}
+
+.ata-animal {
+  width: 78%;
+  height: 78%;
+}
+
+.ata-animal .eye {
+  fill: var(--bg);
+}
+
+.ata-a0 {
+  fill: var(--g-orange);
+}
+
+.ata-a1 {
+  fill: var(--g-purple);
+}
+
+.ata-a2 {
+  fill: var(--g-green);
+}
+
+.ata-a3 {
+  fill: var(--g-yellow);
+}
+
+.ata-top {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.ata-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ata-pattern {
+  display: grid;
+  gap: 2px;
+}
+
+.ata-pattern span {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ata-pattern span:has(svg) {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+}
+
+.ata-bid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ata-bid .pad-display {
+  text-align: center;
+}
+
+.ata-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  justify-content: center;
+}
+
+.ata-chips li.me {
+  color: var(--seat-0);
+}
+
+.ata-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  max-height: 160px;
+  overflow-y: auto;
+}

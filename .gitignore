@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.vite/
+*.stackdump
+
+# Secrets
+.env
+.env.*
+!.env.example
+apps/web/public/offline.json

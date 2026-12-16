@@ -1,0 +1,104 @@
+.russian-roulette-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.russian-roulette-drum {
+  width: 120px;
+  height: 120px;
+  flex: none;
+}
+
+/* Faceted steel; the chambers and the axle are cut in the page's near-black. */
+.russian-roulette-drum .body {
+  fill: color-mix(in srgb, var(--silver) 45%, var(--board));
+}
+
+.russian-roulette-drum .chamber,
+.russian-roulette-drum .eye {
+  fill: var(--bg);
+}
+
+.russian-roulette-drum .chamber.next {
+  stroke: var(--accent-2);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent-2) 45%, transparent));
+}
+
+.russian-roulette-drum .hub {
+  fill: var(--muted);
+}
+
+.russian-roulette-drum .paint {
+  fill: var(--g-pink);
+  opacity: 0.9;
+}
+
+.russian-roulette-drum.splat {
+  animation: russian-roulette-kick 0.35s;
+}
+
+.russian-roulette-odds {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.russian-roulette-charges,
+.russian-roulette-lives {
+  display: flex;
+  gap: 6px;
+}
+
+.russian-roulette-charges svg,
+.russian-roulette-lives svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--line);
+}
+
+.russian-roulette-charges svg.on {
+  fill: var(--g-pink);
+}
+
+.russian-roulette-lives svg.on {
+  fill: var(--ok);
+}
+
+.list li.russian-roulette-turn {
+  outline: 2px solid var(--accent-2);
+}
+
+.list li.russian-roulette-out {
+  opacity: 0.45;
+}
+
+.russian-roulette-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.russian-roulette-hit {
+  color: var(--g-pink);
+}
+
+.russian-roulette-safe {
+  color: var(--ok);
+}
+
+.russian-roulette-pull {
+  min-height: 64px;
+  font-size: 1.3rem;
+}
+
+@keyframes russian-roulette-kick {
+  30% {
+    transform: rotate(-12deg) scale(1.05);
+  }
+}

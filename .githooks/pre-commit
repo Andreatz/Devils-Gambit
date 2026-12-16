@@ -1,0 +1,3 @@
+#!/bin/sh
+# Checks for the staged files; see docs/dev.md (turn on once with `bun run hooks`).
+exec bun scripts/pre-commit.mjs

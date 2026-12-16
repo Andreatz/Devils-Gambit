@@ -1,0 +1,77 @@
+.mcp {
+  max-height: 34dvh;
+}
+
+.drawing.mcp {
+  background: var(--board);
+  border: 1px solid var(--line);
+}
+
+.mcp-bar {
+  fill: color-mix(in srgb, var(--silver) 22%, var(--board));
+}
+
+.mcp-post {
+  stroke: color-mix(in srgb, var(--silver) 55%, var(--board));
+  stroke-width: 4;
+}
+
+.mcp-loop {
+  stroke: url(#mcp-steel);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.mcp-handle {
+  fill: color-mix(in srgb, var(--violet) 40%, var(--board));
+  stroke: var(--violet);
+  stroke-width: 2;
+}
+
+.mcp-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.mcp-wire {
+  fill: none;
+  stroke: color-mix(in srgb, var(--silver) 60%, var(--board));
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.mcp-wire.back {
+  stroke: color-mix(in srgb, var(--silver) 40%, var(--board));
+}
+
+.mcp-ring.on .mcp-wire.back {
+  stroke: color-mix(in srgb, var(--cyan) 50%, var(--board));
+}
+
+.mcp-wire.front.on {
+  stroke: var(--cyan);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--cyan) 45%, transparent));
+}
+
+.mcp-num {
+  text-anchor: middle;
+  font-size: 14px;
+  fill: var(--muted);
+}
+
+.mcp-keys {
+  display: grid;
+  gap: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mcp-ring:hover .mcp-wire.back {
+    stroke: var(--text);
+  }
+}
+
+@media (min-width: 720px) {
+  .mcp {
+    max-height: 60vh;
+  }
+}

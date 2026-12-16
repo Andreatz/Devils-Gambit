@@ -1,0 +1,105 @@
+.nine-mens-morris-board {
+  max-height: 60dvh;
+  aspect-ratio: 1;
+}
+
+.drawing.nine-mens-morris-board {
+  background: var(--board);
+  border: 1px solid var(--line);
+}
+
+/* The lines are the board (they show which points connect), so a little stronger than --board-line. */
+.nine-mens-morris-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--silver) 40%, transparent);
+  stroke-width: 0.06;
+}
+
+.nine-mens-morris-point {
+  cursor: pointer;
+}
+
+.nine-mens-morris-point .hit {
+  fill: transparent;
+}
+
+.nine-mens-morris-point.empty .stone {
+  fill: color-mix(in srgb, var(--silver) 45%, var(--board));
+}
+
+.nine-mens-morris-point.mine .stone {
+  fill: var(--seat-0);
+  stroke: var(--bg);
+  stroke-width: 0.04;
+}
+
+.nine-mens-morris-point.theirs .stone {
+  fill: var(--seat-1);
+  stroke: var(--bg);
+  stroke-width: 0.04;
+}
+
+.nine-mens-morris-point.can .hit {
+  fill: color-mix(in srgb, var(--cyan) 25%, transparent);
+}
+
+.nine-mens-morris-point.empty.can .stone {
+  fill: var(--cyan);
+}
+
+/* Your pieces are cyan, so the selection ring is white. */
+.nine-mens-morris-point.mine.sel .stone {
+  stroke: var(--text);
+  stroke-width: 0.1;
+}
+
+.nine-mens-morris-point.last .hit {
+  stroke: var(--muted);
+  stroke-width: 0.04;
+  stroke-dasharray: 0.08 0.06;
+}
+
+.nine-mens-morris-point.gone .hit {
+  stroke: var(--bad);
+  stroke-width: 0.05;
+}
+
+.nine-mens-morris-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.nine-mens-morris-side > span:first-child {
+  min-width: 44px;
+  font-weight: 600;
+}
+
+.nine-mens-morris-hand {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.nine-mens-morris-hand i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.nine-mens-morris-hand i.mine {
+  background: var(--seat-0);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--seat-0) 45%, transparent);
+}
+
+.nine-mens-morris-hand i.theirs {
+  background: var(--seat-1);
+}
+
+.nine-mens-morris-mill {
+  color: var(--accent-2);
+}

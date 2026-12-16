@@ -1,0 +1,139 @@
+.hrr-board {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  max-width: min(100%, 52dvh);
+  margin: 0 auto;
+  background: var(--board);
+}
+
+/* Each square is a cut stone in its colour (docs/design.md, Icons are faceted): a flat table in the
+   middle and four bevels lit from the top left (top and left light, right and bottom dark), with a
+   small glint. */
+.hrr-sq {
+  --tile: color-mix(in srgb, var(--c) 78%, #15121f);
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 23% 21%, rgb(255 255 255 / 0.85) 0 1.2px, transparent 2.2px),
+    linear-gradient(var(--tile), var(--tile)) center / 58% 58% no-repeat,
+    conic-gradient(from -45deg, rgb(255 255 255 / 0.34) 0 25%, rgb(0 0 0 / 0.16) 0 50%, rgb(0 0 0 / 0.32) 0 75%, rgb(255 255 255 / 0.18) 0),
+    var(--tile);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+/* Each colour sets --c: a square is the colour, softened a little toward the dark; a swatch is the colour itself. */
+.hrr-red {
+  --c: var(--g-red);
+}
+
+.hrr-blue {
+  --c: var(--g-blue);
+}
+
+.hrr-green {
+  --c: var(--g-green);
+}
+
+.hrr-yellow {
+  --c: var(--g-yellow);
+}
+
+.hrr-purple {
+  --c: var(--g-purple);
+}
+
+.hrr-goal {
+  --c: var(--silver);
+}
+
+.hrr-sq.hrr-goal {
+  --tile: var(--g-white);
+}
+
+/* The faceted goal star (docs/design.md, Icons are faceted). */
+.hrr-star {
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: var(--violet);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--violet) 45%, transparent));
+}
+
+/* A piece is a small cut gem (an octagon with a flat table and lit bevels) carrying the initial. */
+.hrr-piece {
+  --pc: var(--g-white);
+  position: relative;
+  width: 44%;
+  aspect-ratio: 1;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background:
+    linear-gradient(var(--pc), var(--pc)) center / 64% 64% no-repeat,
+    conic-gradient(from -45deg, rgb(255 255 255 / 0.4) 0 25%, rgb(0 0 0 / 0.16) 0 50%, rgb(0 0 0 / 0.34) 0 75%, rgb(255 255 255 / 0.2) 0),
+    var(--pc);
+  color: #12111a;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Yours is cyan and a little larger (a clipped gem cannot glow). */
+.hrr-piece.me {
+  --pc: var(--seat-0);
+  width: 52%;
+  color: #06232b;
+}
+
+.hrr-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-areas: ". up ." "left . right" ". down .";
+  gap: 6px;
+  justify-content: center;
+}
+
+.hrr-pad .btn {
+  min-height: 56px;
+  font-size: 1.5rem;
+  padding: 0;
+}
+
+.hrr-up {
+  grid-area: up;
+}
+
+.hrr-left {
+  grid-area: left;
+}
+
+.hrr-right {
+  grid-area: right;
+}
+
+.hrr-down {
+  grid-area: down;
+}
+
+.hrr-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  vertical-align: middle;
+  background: var(--c);
+}
+
+.hrr-notes .btn.small {
+  min-height: 40px;
+}
+
+.hrr-log li {
+  padding: 6px 10px;
+}

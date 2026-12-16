@@ -1,0 +1,98 @@
+/* A faceted die (docs/design.md, Icons are faceted): the face is an SVG, the '?' sits on it. */
+.dice-prediction-die {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+}
+
+.dice-prediction-die > * {
+  grid-area: 1 / 1;
+}
+
+.dice-prediction-die svg {
+  width: 100%;
+  height: 100%;
+  fill: #221f33;
+}
+
+.dice-prediction-die .edge {
+  stroke: var(--glass-edge);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.dice-prediction-die .pip {
+  fill: var(--g-white);
+}
+
+.dice-prediction-die.small {
+  width: 32px;
+  height: 32px;
+}
+
+/* The secret die is blue, the blind die pink: filled with the colour, softened a little toward the dark. */
+.dice-prediction-die.secret {
+  --tone: var(--g-blue);
+}
+
+.dice-prediction-die.blind {
+  --tone: var(--g-pink);
+}
+
+.dice-prediction-die.secret svg,
+.dice-prediction-die.blind svg {
+  fill: color-mix(in srgb, var(--tone) 80%, #15121f);
+}
+
+.dice-prediction-die.secret .edge,
+.dice-prediction-die.blind .edge {
+  stroke: rgb(255 255 255 / 25%);
+}
+
+.dice-prediction-die b {
+  color: var(--silver);
+  font-size: 1.6rem;
+}
+
+.dice-prediction-die.small b {
+  font-size: 0.95rem;
+}
+
+.dice-prediction-die.secret b,
+.dice-prediction-die.blind b {
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+.dice-prediction-dice {
+  display: flex;
+  gap: 4px;
+}
+
+.dice-prediction-mine {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.dice-prediction-mine figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dice-prediction-mine figcaption {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dice-prediction-ranks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  gap: 8px;
+}

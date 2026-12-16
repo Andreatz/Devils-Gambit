@@ -1,0 +1,104 @@
+.bg-board {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--board);
+  border: 1px solid var(--line);
+  transition: box-shadow 0.2s;
+}
+
+.bg-board.peeking {
+  box-shadow: 0 0 0 3px var(--accent-2);
+}
+
+.bg-sq {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 4px;
+  padding: 0;
+  background: var(--board);
+  box-shadow: inset 0 0 0 1px var(--board-line);
+  cursor: pointer;
+}
+
+.bg-sq:disabled {
+  cursor: default;
+}
+
+.bg-sq.cursor {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.bg-sq.last {
+  background: color-mix(in srgb, var(--silver) 16%, var(--board));
+}
+
+.bg-sq.win {
+  background: color-mix(in srgb, var(--accent-2) 35%, var(--board));
+  box-shadow: inset 0 0 0 2px var(--accent-2);
+}
+
+.bg-tile {
+  display: inline-block;
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+}
+
+.bg-tile.dark {
+  background: var(--g-black);
+  box-shadow: inset 0 0 0 2px var(--silver);
+}
+
+.bg-tile.light {
+  background: radial-gradient(circle at 35% 30%, var(--g-white), var(--silver));
+}
+
+.bg-tile.down {
+  background: var(--card-back-plain);
+  border: 1px solid var(--glass-edge);
+  border-radius: 22%;
+}
+
+.bg-tile.ghost {
+  background: color-mix(in srgb, var(--silver) 25%, transparent);
+}
+
+.bg-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.bg-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bg-legend .bg-tile {
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 720px) {
+  .bg-board {
+    max-width: min(100%, 66vh);
+    margin: 0 auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bg-sq:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+}

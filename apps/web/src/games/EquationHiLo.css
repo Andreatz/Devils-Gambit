@@ -1,0 +1,155 @@
+.ehl-seats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.ehl-seats li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+
+.ehl-seats li > div:first-child {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ehl-seats li.turn {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.ehl-seats li.out {
+  opacity: 0.5;
+}
+
+.ehl-seats li.me > div:first-child > span {
+  color: var(--seat-0);
+}
+
+.ehl-up {
+  display: flex;
+  gap: 4px;
+  min-height: 30px;
+}
+
+.ehl-mini {
+  width: 22px;
+  height: 30px;
+  border-radius: 5px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ehl-mini.down {
+  background: var(--card-back);
+  box-shadow: var(--card-back-frame);
+}
+
+.ehl-pot {
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.ehl-pot strong {
+  font-size: 1.8rem;
+  color: var(--accent-2);
+  margin-left: 6px;
+}
+
+.ehl-mine,
+.ehl-pick {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ehl-card {
+  width: 56px;
+  height: 76px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  color: var(--text);
+  font-size: 1.6rem;
+  font-weight: 800;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ehl-card:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ehl-card em {
+  font-style: normal;
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.ehl-card.hidden {
+  border-color: var(--accent-2);
+  background:
+    linear-gradient(color-mix(in srgb, var(--violet) 16%, transparent), color-mix(in srgb, var(--violet) 16%, transparent)), var(--glass);
+}
+
+.ehl-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ehl-expr {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ehl-slot {
+  min-width: 36px;
+  height: 48px;
+  border-radius: 8px;
+  border: 1px dashed var(--line);
+  background: var(--panel);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.ehl-slot.op {
+  min-width: 26px;
+  color: var(--accent-2);
+  border-style: dotted;
+}
+
+.ehl-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  max-height: 160px;
+  overflow-y: auto;
+}

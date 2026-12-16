@@ -1,0 +1,159 @@
+.spw-stage {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.spw-wheel,
+.spw-board {
+  max-height: 34dvh;
+  padding: 4px;
+}
+
+.spw-board {
+  background: var(--board);
+  border: 1px solid var(--line);
+}
+
+.spw-rim {
+  fill: var(--bg);
+  stroke: var(--accent-2);
+  stroke-width: 4;
+}
+
+.spw-pointer {
+  fill: var(--accent);
+}
+
+.spw-thumb {
+  transition: transform 0.45s ease;
+}
+
+.spw-plate {
+  fill: var(--board);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.spw-thumb.now .spw-plate {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.spw-thumb.now {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 45%, transparent));
+}
+
+.spw-thumb.done .spw-plate {
+  fill: color-mix(in srgb, var(--ok) 18%, var(--board));
+}
+
+.spw-center {
+  fill: var(--text);
+  font-size: 30px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.spw-center.small {
+  fill: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.spw-cell {
+  fill: var(--board);
+  stroke: var(--board-line);
+  stroke-width: 1;
+}
+
+.spw-cell.target {
+  fill: color-mix(in srgb, var(--violet) 30%, var(--panel-2));
+  stroke: color-mix(in srgb, var(--violet) 70%, transparent);
+}
+
+.spw-cell.piece {
+  stroke: none;
+}
+
+.spw-board .spw-cell {
+  cursor: pointer;
+}
+
+.spw-cell.piece.p0,
+.spw-piece .p0 rect {
+  fill: var(--g-red);
+}
+
+.spw-cell.piece.p1,
+.spw-piece .p1 rect {
+  fill: var(--g-blue);
+}
+
+.spw-cell.piece.p2,
+.spw-piece .p2 rect {
+  fill: var(--g-green);
+}
+
+.spw-cell.piece.p3,
+.spw-piece .p3 rect {
+  fill: var(--g-yellow);
+}
+
+.spw-ghost {
+  fill: color-mix(in srgb, var(--g-white) 55%, transparent);
+  stroke: var(--g-white);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.spw-ghost.bad {
+  fill: color-mix(in srgb, var(--bad) 60%, transparent);
+  stroke: var(--bad);
+}
+
+.spw-tray {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.spw-piece {
+  min-height: 64px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  cursor: pointer;
+  padding: 6px;
+}
+
+.spw-piece svg {
+  width: 48px;
+  height: 48px;
+}
+
+.spw-piece.on {
+  border-color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 12%, var(--panel));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-2) 45%, transparent);
+}
+
+.spw-piece.used svg {
+  opacity: 0.35;
+}
+
+@media (min-width: 720px) {
+  .spw-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .spw-wheel {
+    max-height: 30vh;
+  }
+
+  .spw-board {
+    max-height: 40vh;
+  }
+}

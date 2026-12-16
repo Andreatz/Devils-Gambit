@@ -1,0 +1,148 @@
+.rww {
+  max-height: 40dvh;
+  padding: 0;
+}
+
+.rww-wall {
+  fill: var(--board);
+}
+
+.rww-mortar {
+  stroke: var(--board-line);
+  stroke-width: 1;
+  fill: none;
+}
+
+.rww-tablet {
+  fill: var(--panel-2);
+  stroke: var(--glass-edge);
+  stroke-width: 1.5;
+}
+
+.rww-panel {
+  fill: var(--board);
+  stroke: var(--board-line);
+  stroke-width: 1;
+}
+
+.rww-tally line {
+  stroke: var(--silver);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.rww-ask {
+  font-size: 34px;
+  font-weight: 800;
+  fill: var(--accent-2);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.rww-op {
+  font-size: 24px;
+  font-weight: 700;
+  fill: var(--text);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.rww-sym {
+  fill: var(--silver);
+}
+
+.rww-metal {
+  stroke: var(--silver);
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.rww-strings {
+  stroke: var(--glass-edge);
+  stroke-width: 1.2;
+  fill: none;
+}
+
+.rww-ripple {
+  stroke: var(--cyan);
+  stroke-width: 2;
+  fill: none;
+}
+
+.rww-dial {
+  fill: var(--board);
+  stroke: var(--silver);
+  stroke-width: 2;
+}
+
+.rww-tick {
+  stroke: var(--silver);
+  stroke-width: 3;
+}
+
+.rww-twelve {
+  fill: var(--accent-2);
+}
+
+.rww-hand {
+  stroke: var(--text);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.rww-hand.minute {
+  stroke-width: 4;
+}
+
+.rww-water {
+  fill: color-mix(in srgb, var(--cyan) 22%, transparent);
+  transition: y 0.25s linear;
+}
+
+.rww-wave {
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+  fill: none;
+}
+
+.rww-locks {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.rww-lock {
+  width: 28px;
+  height: 32px;
+}
+
+.rww-shackle {
+  fill: var(--muted);
+}
+
+.rww-body {
+  fill: var(--line);
+}
+
+.rww-lock .eye {
+  fill: var(--bg);
+}
+
+.rww-lock.open .rww-shackle {
+  fill: var(--accent-2);
+}
+
+.rww-lock.open .rww-body {
+  fill: var(--accent-2);
+}
+
+.rww-lock.open {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent-2) 45%, transparent));
+}
+
+@media (min-width: 720px) {
+  .rww {
+    max-height: 62vh;
+  }
+}
